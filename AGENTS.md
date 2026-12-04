@@ -10,8 +10,9 @@
 <!-- LOVABLE:END -->
 
 ## Portfolio architecture
-- Use TanStack file routes with a shared bilingual layout and a single rule-based assistant; this preserves conversation and inquiry state across navigation without unnecessary authentication or database storage.
-- Keep bilingual content and project evidence in structured data separate from reusable presentation components; this supports consistent Arabic/English views and accurate project details.
+- Use TanStack file routes with a shared bilingual layout and a single rule-based assistant; this preserves conversation and inquiry state across navigation.
+- Public site content (identity, categories, projects, services, skill groups, experience) lives only in the `content_items` table as bilingual JSON, read through `getPublicContent` + `useContent()` and primed in the root loader; one source keeps the site and the admin dashboard in sync, and SSR keeps metadata crawlable. Types stay in `portfolio-data.ts`; the pre-migration snapshot in `content-backup/` is the parity-test reference.
+- Admin rights come only from `user_roles` via `has_role`; a trigger grants admin to the owner's confirmed email, and admin pages live under `_authenticated/` with server functions using `requireSupabaseAuth`, because route guards alone do not protect data.
 - Store only the language preference in browser storage; inquiry data remains in the shared assistant’s session state to avoid persisting visitor personal information.
 - Validate inquiry data with a shared Zod schema and a fixed-recipient server endpoint; sending stays explicitly unavailable until an owned sender domain and the managed email helper are configured.
 - Never use AI chat transport or model calls for the rule-based portfolio assistant; deterministic service choices and form review are the required interaction model.
