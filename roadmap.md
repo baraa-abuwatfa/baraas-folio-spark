@@ -6,3 +6,5 @@
 - [x] Secure inquiry validation endpoint with honest unavailable response
 - [x] Test navigation, inquiry failure preservation, RTL and requested widths
 - [ ] Enable and test actual email sending: blocked by missing owned, verified sender domain; after configuration scaffold managed templates, wire the fixed-recipient send, and verify provider acceptance.
+- [x] Phase 2: Cloud backend, content migrated to database with backup, admin sign-in and permissions, Experience page, CV download, new title
+- [ ] Phase 3: dashboard management modules — waiting for owner approval
