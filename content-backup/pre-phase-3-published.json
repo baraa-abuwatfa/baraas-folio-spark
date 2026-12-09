@@ -1,0 +1,1239 @@
+[
+  {
+    "id": "687280c1-ae62-4c28-8814-d96cfc72a1d3",
+    "kind": "category",
+    "slug": "0",
+    "sort_order": 0,
+    "data": {
+      "ar": "جميع المشاريع",
+      "en": "All Projects"
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "ae4cc3bf-2e9c-448c-b924-9eaf76c2b889",
+    "kind": "category",
+    "slug": "1",
+    "sort_order": 1,
+    "data": {
+      "ar": "ضمان الجودة واختبار البرمجيات",
+      "en": "Quality Assurance & Software Testing"
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "a3b20a54-a707-41f6-8c48-3ce56f402b10",
+    "kind": "category",
+    "slug": "2",
+    "sort_order": 2,
+    "data": {
+      "ar": "الذكاء الاصطناعي والأتمتة",
+      "en": "AI & Automation"
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "d4e3f10c-ac33-4b67-9500-14150a047500",
+    "kind": "category",
+    "slug": "3",
+    "sort_order": 3,
+    "data": {
+      "ar": "استوديو الإبداع بالذكاء الاصطناعي",
+      "en": "AI Creative Studio"
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "c49bc881-ed6e-4471-89f7-b02d195ff70f",
+    "kind": "experience",
+    "slug": "0",
+    "sort_order": 0,
+    "data": {
+      "org": {
+        "ar": "شركة Devun، غزة",
+        "en": "Devun Company, Gaza"
+      },
+      "kind": "work",
+      "title": {
+        "ar": "مهندسة ضمان جودة ومحللة أنظمة",
+        "en": "Quality Assurance Engineer & System Analyst"
+      },
+      "period": "May 2023 – Sep 2024",
+      "points": [
+        {
+          "ar": "اختبار تطبيقات الويب والجوال وتوثيق النتائج",
+          "en": "Tested web and mobile applications and documented results"
+        },
+        {
+          "ar": "تحليل متطلبات النظام والتأكد من مطابقتها للمواصفات",
+          "en": "Analyzed system requirements and ensured compliance with specifications"
+        },
+        {
+          "ar": "إعداد التوثيق والتقارير",
+          "en": "Prepared documentation and reports"
+        },
+        {
+          "ar": "تتبع المشكلات والتأكد من حلها",
+          "en": "Tracked issues and ensured proper resolution"
+        },
+        {
+          "ar": "التعاون مع فرق التطوير",
+          "en": "Collaborated with development teams"
+        }
+      ]
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "121e817a-cc1c-46b8-b339-934f27d0d8f1",
+    "kind": "experience",
+    "slug": "1",
+    "sort_order": 1,
+    "data": {
+      "org": {
+        "ar": "Gaza Sky Geeks، غزة",
+        "en": "Gaza Sky Geeks, Gaza"
+      },
+      "kind": "training",
+      "title": {
+        "ar": "متدربة ضمان جودة",
+        "en": "Quality Assurance Trainee"
+      },
+      "period": "Nov 2022 – Feb 2023",
+      "points": [
+        {
+          "ar": "تنفيذ الاختبار اليدوي لتطبيقات الويب",
+          "en": "Performed manual testing for web applications"
+        },
+        {
+          "ar": "كتابة حالات الاختبار وتوثيق النتائج",
+          "en": "Created test cases and documented results"
+        },
+        {
+          "ar": "الإبلاغ عن مشكلات البرمجيات",
+          "en": "Reported software issues"
+        }
+      ]
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "6114cd7a-8980-4c4c-af4b-e0fb45cd1182",
+    "kind": "experience",
+    "slug": "2",
+    "sort_order": 2,
+    "data": {
+      "org": {
+        "ar": "بلدية غزة",
+        "en": "Gaza Municipality, Gaza"
+      },
+      "kind": "training",
+      "title": {
+        "ar": "متدربة تطوير واجهات أمامية",
+        "en": "Front-End Developer Trainee"
+      },
+      "period": "Jul 2022 – Aug 2022",
+      "points": [
+        {
+          "ar": "المشاركة في مشاريع ويب",
+          "en": "Participated in web-based projects"
+        },
+        {
+          "ar": "دعم التوثيق",
+          "en": "Supported documentation"
+        },
+        {
+          "ar": "التعاون مع الفرق",
+          "en": "Collaborated with teams"
+        }
+      ]
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "66c7a992-d132-47d3-9478-83ec50e45564",
+    "kind": "identity",
+    "slug": "main",
+    "sort_order": 0,
+    "data": {
+      "email": "abuwatfabaraa@gmail.com",
+      "github": "https://github.com/baraa-abuwatfa",
+      "linkedin": "https://www.linkedin.com/in/baraa-abuwatfa?utm_source=share&utm_campaign=share_via&utm_content=share_via&utm_medium=android_app"
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "21be8891-b81f-410c-99ec-d1cddca9822b",
+    "kind": "project",
+    "slug": "kaya-store-qa",
+    "sort_order": 0,
+    "data": {
+      "id": "kaya-store-qa",
+      "doc": "https://docs.google.com/spreadsheets/d/1XJ1hyKiaE4whCvYa_qDbmgy9qJkfYeRugdgEyer68UU/edit?usp=drivesdk",
+      "cover": "kaya",
+      "title": {
+        "ar": "متجر KAYA — اختبار جودة التجارة الإلكترونية",
+        "en": "KAYA Store — E-commerce QA Testing"
+      },
+      "status": {
+        "ar": "مكتمل",
+        "en": "Completed"
+      },
+      "category": 1,
+      "sections": [
+        {
+          "body": {
+            "ar": "مشروع ضمان جودة لمتجر KAYA المتخصص بمنتجات العناية بالبشرة، يركز على تقييم سلوك المتجر وتنظيم توثيق الاختبارات.",
+            "en": "A quality assurance project for KAYA, an e-commerce store specializing in skincare products. The focus is evaluating store behavior and maintaining organized testing documentation."
+          },
+          "title": {
+            "ar": "نظرة عامة",
+            "en": "Project Overview"
+          }
+        },
+        {
+          "body": {
+            "ar": "مراجعة سلوك المتجر أمام العملاء، وتحديد المشكلات، وتوثيق ملاحظات واضحة لدعم المتابعة والتحسين.",
+            "en": "Review customer-facing behavior, identify issues, and record clear observations that support follow-up and improvement."
+          },
+          "title": {
+            "ar": "أهداف المشروع",
+            "en": "Project Objectives"
+          }
+        },
+        {
+          "body": {
+            "ar": "تتضمن ورقة المشكلات المتاحة ملاحظات على الموقع والواجهة الخلفية، بما فيها سلوك زر الشراء. يبقى الملف الأصلي مرجعًا للنطاق الكامل.",
+            "en": "The accessible issue sheet records website and backend observations, including purchase-button behavior. The original workbook remains the reference for the full scope."
+          },
+          "title": {
+            "ar": "نطاق الاختبار",
+            "en": "Testing Scope"
+          }
+        },
+        {
+          "body": {
+            "ar": "تُنظم أنشطة الاختبار حول سلوك المتجر. ورقة المشكلات التي تمت مراجعتها ليست قائمة كاملة بحالات الاختبار؛ راجع الملف الأصلي للسيناريوهات والحالات الفردية.",
+            "en": "Testing activities are organized around store behavior. The verified issue sheet is not a complete test-case inventory; consult the original workbook for individual scenarios and cases."
+          },
+          "title": {
+            "ar": "سيناريوهات وحالات الاختبار",
+            "en": "Test Scenarios and Test Cases"
+          }
+        },
+        {
+          "body": {
+            "ar": "تُسجل حالة المشكلة والنتائج المتوقعة والفعلية في الورقة الأصلية. لا تُعرض هنا نسب نجاح أو إجماليات تنفيذ غير مؤكدة.",
+            "en": "Issue status and expected/actual results are recorded in the source sheet. No aggregate pass rate or execution total is claimed here."
+          },
+          "title": {
+            "ar": "التنفيذ والنتائج المسجلة",
+            "en": "Test Execution and Recorded Results"
+          }
+        },
+        {
+          "body": {
+            "ar": "يتضمن المصدر ملاحظات على وظائف زر الشراء. تشمل السجلات رقم المشكلة وتاريخها ونوعها ونوع المستخدم والإصدار والأولوية والحالة والعنوان والإجراء والنتيجة المتوقعة والفعلية.",
+            "en": "The source includes purchase-button functionality observations. Issue records include number, date, type, user type, build, priority, status, title, action, and expected/actual result."
+          },
+          "title": {
+            "ar": "المشكلات والملاحظات الموثقة",
+            "en": "Documented Defects or Observations"
+          }
+        },
+        {
+          "body": {
+            "ar": "يحتوي الجدول الأصلي على تتبع منظم للمشكلات، وتساعد حقول الحالة والأولوية على تنظيم المراجعة والمتابعة.",
+            "en": "The original spreadsheet contains structured issue tracking. Its status and priority fields help organize review and follow-up."
+          },
+          "title": {
+            "ar": "توثيق الاختبار",
+            "en": "Testing Documentation"
+          }
+        },
+        {
+          "body": {
+            "ar": "تركيز عملي على وصف المشكلات بوضوح، ومقارنة السلوك المتوقع والفعلي، وتوحيد السجلات لتسهيل مراجعة الاختبارات.",
+            "en": "A practical focus on clear issue descriptions, expected-versus-actual behavior, and consistent records that make testing easier to review."
+          },
+          "title": {
+            "ar": "أبرز ما تعلمته",
+            "en": "Key Learnings"
+          }
+        }
+      ],
+      "shortTitle": {
+        "ar": "متجر KAYA",
+        "en": "KAYA Store"
+      },
+      "description": {
+        "ar": "اختبارات منظمة وتوثيق الملاحظات لتجربة متجر إلكتروني لمنتجات العناية بالبشرة.",
+        "en": "Structured testing and issue documentation for a skincare e-commerce experience."
+      },
+      "technologies": [
+        {
+          "ar": "الاختبار اليدوي",
+          "en": "Manual Testing"
+        },
+        {
+          "ar": "تتبع المشكلات",
+          "en": "Issue Tracking"
+        },
+        {
+          "ar": "توثيق الاختبارات",
+          "en": "Test Documentation"
+        },
+        {
+          "ar": "جداول Google",
+          "en": "Google Sheets"
+        }
+      ]
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "9562b1bc-a88e-4f32-b037-cb097e814068",
+    "kind": "project",
+    "slug": "lawyer-application-qa",
+    "sort_order": 1,
+    "data": {
+      "id": "lawyer-application-qa",
+      "doc": "https://docs.google.com/spreadsheets/d/1FXW2QwSdIu88POlhgySwgmJ0HkSAKsePk2gGunRgK2s/edit?usp=drivesdk",
+      "cover": "lawyer",
+      "title": {
+        "ar": "تطبيق المحامين — حالات الاختبار وتحليل التنفيذ",
+        "en": "Lawyer Application — Test Cases & Execution Analysis"
+      },
+      "status": {
+        "ar": "مكتمل",
+        "en": "Completed"
+      },
+      "category": 1,
+      "sections": [
+        {
+          "body": {
+            "ar": "مشروع اختبار برمجيات لمراجعة تطبيق المحامين باستخدام سيناريوهات منظمة وحالات اختبار موثقة وتحليل التنفيذ.",
+            "en": "A software testing project reviewing a lawyer application through structured scenarios, documented test cases, and execution analysis."
+          },
+          "title": {
+            "ar": "نظرة عامة",
+            "en": "Project Overview"
+          }
+        },
+        {
+          "body": {
+            "ar": "مراجعة تدفقات الحساب وتصفح مقدمي الخدمات، والحفاظ على سجلات مفيدة لحالة التنفيذ والتطوير.",
+            "en": "Review account flows and service-provider browsing, and maintain useful execution and development status records."
+          },
+          "title": {
+            "ar": "أهداف الاختبار",
+            "en": "Testing Objectives"
+          }
+        },
+        {
+          "body": {
+            "ar": "توثق الورقة المتاحة اختبارات الهاتف على Redmi Note 11s بنظام Android 13، وتشمل إنشاء الحساب وتسجيل الدخول وتصفح المحامين وكتّاب العدل.",
+            "en": "The accessible sheet documents mobile testing on a Redmi Note 11s running Android 13. It includes account creation, login, and browsing lawyers and notaries."
+          },
+          "title": {
+            "ar": "نطاق الاختبار",
+            "en": "Testing Scope"
+          }
+        },
+        {
+          "body": {
+            "ar": "تشمل السيناريوهات المؤكدة إنشاء الحساب وتسجيل الدخول للحسابات الموثقة وغير الموثقة وتصفح مقدمي الخدمات. تفاصيلها الكاملة متاحة في المصدر.",
+            "en": "Verified scenarios cover account creation, verified and unverified login, and browsing service providers. Full scenario wording is available in the source."
+          },
+          "title": {
+            "ar": "سيناريوهات الاختبار",
+            "en": "Test Scenarios"
+          }
+        },
+        {
+          "body": {
+            "ar": "ينظم المصدر بيئة الاختبار والوحدات والسيناريوهات والفرع والأولوية وحالة عمل السيناريو وحالة المطور.",
+            "en": "The source organizes environment, modules, scenarios, branch, priority, scenario working status, and developer status."
+          },
+          "title": {
+            "ar": "حالات الاختبار التفصيلية",
+            "en": "Detailed Test Cases"
+          }
+        },
+        {
+          "body": {
+            "ar": "تُسجل حالة عمل السيناريو وحالة المطور بشكل منفصل، ولا تستبدل هذه الصفحة سجلات التنفيذ الفردية أو تعيد تفسيرها.",
+            "en": "Scenario working status and developer status are recorded separately. This page does not replace or reinterpret individual execution records."
+          },
+          "title": {
+            "ar": "حالة تنفيذ الاختبار",
+            "en": "Test Execution Status"
+          }
+        },
+        {
+          "body": {
+            "ar": "الملف الأصلي هو مرجع تحليل التنفيذ. لا تتوفر هنا إجماليات مؤكدة، لذلك لا يُعرض مخطط أو نسبة إنجاز.",
+            "en": "The workbook is the reference for execution analysis. Verified aggregate counts are not available here, so no chart or completion percentage is shown."
+          },
+          "title": {
+            "ar": "تحليل المنفذ وغير المنفذ",
+            "en": "Executed vs. Unexecuted Test Analysis"
+          }
+        },
+        {
+          "body": {
+            "ar": "راجع سجلات حالة السيناريوهات الأصلية للأخطاء الملحوظة. لا تُعرض قائمة عيوب أو إجماليات غير مؤكدة.",
+            "en": "Refer to the original scenario status records for observed errors. No unverified defect list or error total is reproduced."
+          },
+          "title": {
+            "ar": "الأخطاء المسجلة",
+            "en": "Recorded Errors"
+          }
+        },
+        {
+          "body": {
+            "ar": "يربط العمل الموثق بين سيناريوهات الهاتف والأولويات وتتبع الحالة لمراجعة منظمة للتطبيق.",
+            "en": "The documented work connects mobile scenarios, priorities, and status tracking for organized application review."
+          },
+          "title": {
+            "ar": "ملخص الاختبار",
+            "en": "Testing Summary"
+          }
+        },
+        {
+          "body": {
+            "ar": "يساعد تنظيم السيناريوهات وحقول الحالة المنفصلة على متابعة الاختبارات والتواصل بدقة أكبر.",
+            "en": "Clear scenario organization and separate status fields support more precise testing follow-up and communication."
+          },
+          "title": {
+            "ar": "أبرز ما تعلمته",
+            "en": "Key Learnings"
+          }
+        }
+      ],
+      "shortTitle": {
+        "ar": "تطبيق المحامين",
+        "en": "Lawyer Application"
+      },
+      "description": {
+        "ar": "سيناريوهات الاختبار وحالات التنفيذ والتحليل المنظم لتطبيق المحامين.",
+        "en": "Test scenarios, execution statuses, and structured analysis for a lawyer application."
+      },
+      "technologies": [
+        {
+          "ar": "اختبار الهاتف (Android)",
+          "en": "Mobile Testing (Android)"
+        },
+        {
+          "ar": "سيناريوهات الاختبار",
+          "en": "Test Scenarios"
+        },
+        {
+          "ar": "تحليل التنفيذ",
+          "en": "Execution Analysis"
+        },
+        {
+          "ar": "جداول Google",
+          "en": "Google Sheets"
+        }
+      ]
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "21c7578e-eb47-499d-ac7d-0fa04a77546e",
+    "kind": "project",
+    "slug": "gaza-sky-geeks-qa",
+    "sort_order": 2,
+    "data": {
+      "id": "gaza-sky-geeks-qa",
+      "doc": "https://docs.google.com/spreadsheets/d/1uGvIMjOhHotkWHUXd7egn2IBwFm2RWuNtpDNucDDQZE/edit?usp=drivesdk",
+      "cover": "audit",
+      "title": {
+        "ar": "تدقيق جودة الموقع — حالات الاختبار وتقارير الأخطاء وتحليل الجاهزية",
+        "en": "Website QA Audit — Test Cases, Bug Reports & Readiness Analysis"
+      },
+      "status": {
+        "ar": "مكتمل",
+        "en": "Completed"
+      },
+      "category": 1,
+      "sections": [
+        {
+          "body": {
+            "ar": "مشروع عملي لاختبار جودة المواقع مرتبط بتدريب Gaza Sky Geeks، يركز على تنظيم حالات الاختبار وتقدم العمل.",
+            "en": "A practical website QA project associated with training at Gaza Sky Geeks, focusing on organized test cases and testing progress."
+          },
+          "title": {
+            "ar": "نظرة عامة",
+            "en": "Project Overview"
+          }
+        },
+        {
+          "body": {
+            "ar": "ضمن سياق تدريب ضمان الجودة في Gaza Sky Geeks بغزة، من نوفمبر 2022 إلى فبراير 2023.",
+            "en": "Completed in the context of QA training at Gaza Sky Geeks, Gaza, November 2022–February 2023."
+          },
+          "title": {
+            "ar": "سياق التدريب",
+            "en": "Training Context"
+          }
+        },
+        {
+          "body": {
+            "ar": "مراجعة سلوك الموقع وتوثيق مهام الاختبار وتتبع النتائج ودعم تحليل التقدم والجاهزية.",
+            "en": "Review website behavior, document testing tasks, track results, and support analysis of progress and readiness."
+          },
+          "title": {
+            "ar": "أهداف الاختبار",
+            "en": "Testing Objectives"
+          }
+        },
+        {
+          "body": {
+            "ar": "توثق الورقة المتاحة الصفحة الرئيسية لموقع Famcare. تشمل الحقول الوحدات والسيناريوهات والمعرّف والبيئة والعنوان والأولوية والنوع والحالة.",
+            "en": "The accessible sheet documents the Famcare main page. Fields include modules, scenarios, ID, environment, title, priority, type, and status."
+          },
+          "title": {
+            "ar": "إدارة حالات الاختبار",
+            "en": "Test Case Management"
+          }
+        },
+        {
+          "body": {
+            "ar": "تدعم سجلات الحالة مراجعة تقدم الاختبار، ولا تُعرض إجماليات أو نسب إنجاز دون بيانات إجمالية مؤكدة.",
+            "en": "Status records support reviewing testing progress. No completion totals or percentages are asserted without a verified aggregate."
+          },
+          "title": {
+            "ar": "تحليل العمل المكتمل",
+            "en": "Completed-Work Analysis"
+          }
+        },
+        {
+          "body": {
+            "ar": "إعداد تقارير الأخطاء جزء من سياق المشروع. خطوات إعادة المشكلة والنتائج المتوقعة والفعلية والشدة والأدلة هي ممارسات عامة لضمان الجودة، وليست حقولًا مؤكدة في الورقة المتاحة.",
+            "en": "Bug-report preparation is part of the project context. Steps to reproduce, expected and actual results, severity, and evidence are general QA practices, not confirmed fields in this accessible sheet."
+          },
+          "title": {
+            "ar": "تقارير الأخطاء",
+            "en": "Bug Reporting"
+          }
+        },
+        {
+          "body": {
+            "ar": "تراجع الحالات المؤكدة التنقل إلى المختصين والمدونة والأكاديمية ومن نحن على Chrome وWindows 10. تبقى الحالات الفردية في المصدر.",
+            "en": "Verified cases review navigation to Specialists, Blog, Academy, and About Us on Chrome with Windows 10. Individual statuses remain in the source."
+          },
+          "title": {
+            "ar": "تنفيذ الاختبارات والنتائج",
+            "en": "Test Execution and Results"
+          }
+        },
+        {
+          "body": {
+            "ar": "يشمل سياق المشروع مراجعة التقدم والجاهزية. لا تُعرض درجة جاهزية أو مخططات غير مدعومة.",
+            "en": "The project context includes progress and readiness review. No readiness score or unsupported chart is presented."
+          },
+          "title": {
+            "ar": "تحليل تقدم التنفيذ والجاهزية",
+            "en": "Implementation Progress and Readiness Analysis"
+          }
+        },
+        {
+          "body": {
+            "ar": "تدعم السجلات المتاحة تصميم الاختبارات المنظم والاختبار اليدوي للمواقع وتوثيق الاختبارات وتنظيم الأولويات وتتبع النتائج.",
+            "en": "Structured test design, manual website testing, test documentation, priority organization, and result tracking are supported by the accessible records."
+          },
+          "title": {
+            "ar": "مهارات ضمان الجودة",
+            "en": "QA Skills Demonstrated"
+          }
+        },
+        {
+          "body": {
+            "ar": "تجعل حقول حالات الاختبار الموحدة ومعلومات البيئة السجلات أوضح وأسهل للمراجعة.",
+            "en": "Consistent test-case fields and environment information make testing records clearer and easier to revisit."
+          },
+          "title": {
+            "ar": "الدروس المستفادة",
+            "en": "Lessons Learned"
+          }
+        }
+      ],
+      "shortTitle": {
+        "ar": "تدقيق جودة الموقع",
+        "en": "Website QA Audit"
+      },
+      "description": {
+        "ar": "توثيق عملي للاختبارات وتحليل التقدم خلال تدريب ضمان الجودة في Gaza Sky Geeks.",
+        "en": "Practical test documentation and progress analysis from QA training at Gaza Sky Geeks."
+      },
+      "technologies": [
+        {
+          "ar": "اختبار المواقع",
+          "en": "Website Testing"
+        },
+        {
+          "ar": "إدارة حالات الاختبار",
+          "en": "Test Case Management"
+        },
+        {
+          "ar": "تقارير الأخطاء",
+          "en": "Bug Reporting"
+        },
+        {
+          "ar": "جداول Google",
+          "en": "Google Sheets"
+        }
+      ]
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "c68075ef-9aac-4f05-8499-f6d808aa80b7",
+    "kind": "project",
+    "slug": "task-delay-alert-system",
+    "sort_order": 3,
+    "data": {
+      "id": "task-delay-alert-system",
+      "cover": "workflow",
+      "title": {
+        "ar": "نظام التنبيه بتأخر المهام",
+        "en": "Task Delay Alert System"
+      },
+      "status": {
+        "ar": "تصميم سير عمل",
+        "en": "Workflow Design"
+      },
+      "category": 2,
+      "sections": [
+        {
+          "body": {
+            "ar": "مشروع لأتمتة سير العمل ضمن تدريب حاضنة العمل الحر في مركز شؤون المرأة، يعالج تأخر تسليم المهام بين الأقسام.",
+            "en": "A workflow automation project developed in the context of training with Freelancing Incubator, Women’s Affairs Center. It addresses task delivery delays across departments."
+          },
+          "title": {
+            "ar": "نظرة عامة",
+            "en": "Project Overview"
+          }
+        },
+        {
+          "body": {
+            "ar": "قد تؤخر المتابعة اليدوية اكتشاف المهام المتأخرة، وتسبب تفويت المواعيد، وتقلل كفاءة التنسيق.",
+            "en": "Manual follow-up can delay awareness of overdue tasks, contribute to missed deadlines, and make coordination less efficient."
+          },
+          "title": {
+            "ar": "المشكلة",
+            "en": "Business Problem"
+          }
+        },
+        {
+          "body": {
+            "ar": "مراقبة معلومات المهام واكتشاف المتأخر منها وفق شروط محددة وإرسال تنبيهات بريدية لدعم المتابعة في الوقت المناسب.",
+            "en": "Monitor task information, detect overdue tasks according to configured conditions, and send email alerts to support timely follow-up."
+          },
+          "title": {
+            "ar": "الأهداف",
+            "en": "Objectives"
+          }
+        },
+        {
+          "body": {
+            "ar": "قراءة سجلات المهام وفحص الحالة والموعد النهائي وتقييم شروط التأخير وتحديد العمل المتأخر وإشعار المستلم المناسب. الرسم أدناه توضيح لسير العمل، وليس صورة لنظام منشور.",
+            "en": "Read task records, check their status and deadline, evaluate delay conditions, identify overdue work, and notify the appropriate recipient for follow-up. The diagram below is a workflow illustration, not a screenshot of a deployed system."
+          },
+          "title": {
+            "ar": "سير العمل المقترح",
+            "en": "Proposed Workflow"
+          }
+        },
+        {
+          "body": {
+            "ar": "قد تشمل المدخلات القابلة للإعداد عنوان المهمة والقسم والمسؤول والموعد والحالة ومستلم الإشعار. هذه حقول محتملة، وليست ادعاءً بتنفيذها جميعًا.",
+            "en": "Configurable inputs may include task title, department, assigned person, deadline, status, and notification recipient. These are possible fields, not a claim that every field is implemented."
+          },
+          "title": {
+            "ar": "بيانات المهام والمدخلات",
+            "en": "Task Data and Inputs"
+          }
+        },
+        {
+          "body": {
+            "ar": "من حيث التصور، يُقارن الموعد النهائي بالوقت الحالي مع التأكد أن المهمة غير مكتملة. تحتاج قيم الحالة والمنطقة الزمنية وقواعد العمل إلى إعداد.",
+            "en": "Conceptually, compare the deadline with the current time and check that the task is not complete. Exact status values, time zones, and business rules must be configured for the workflow."
+          },
+          "title": {
+            "ar": "منطق اكتشاف التأخير",
+            "en": "Delay Detection Logic"
+          }
+        },
+        {
+          "body": {
+            "ar": "قد تشمل القواعد استبعاد المهام المكتملة أو الملغاة ومعالجة المواعيد المفقودة وتجنب تكرار الإشعارات. هذه اعتبارات إعداد وليست وظائف مؤكدة التنفيذ.",
+            "en": "Possible rules include excluding completed or cancelled tasks, handling missing deadlines, and avoiding repeated notifications. These are configuration considerations, not verified implementation claims."
+          },
+          "title": {
+            "ar": "الشروط والاستثناءات",
+            "en": "Conditions and Exceptions"
+          }
+        },
+        {
+          "body": {
+            "ar": "يقدم التنبيه المقترح سياق المهمة إلى مستلم محدد. يتطلب الإرسال الفعلي إعداد مزود البريد والمرسل والمستلم.",
+            "en": "The proposed alert provides the task context to a configured recipient. A provider, sender, and recipient configuration would be needed for actual delivery."
+          },
+          "title": {
+            "ar": "آلية تنبيه البريد الإلكتروني",
+            "en": "Email Alert Mechanism"
+          }
+        },
+        {
+          "body": {
+            "ar": "يركز التصور على المتابعة بين أقسام تطوير البرمجيات وضمان الجودة والتصميم.",
+            "en": "Designed around follow-up across Software Development, Quality Assurance, and Design departments."
+          },
+          "title": {
+            "ar": "التنسيق بين الأقسام",
+            "en": "Department Coordination"
+          }
+        },
+        {
+          "body": {
+            "ar": "الشروط الواضحة والمدخلات المنظمة ضرورية لسير عمل مفيد. لا يوجد تأكيد للنشر الإنتاجي أو الاختبار الشامل.",
+            "en": "Clear conditions and well-organized inputs are essential to a useful automation workflow. Production deployment and end-to-end validation are not confirmed."
+          },
+          "title": {
+            "ar": "الدروس المستفادة",
+            "en": "Lessons Learned"
+          }
+        }
+      ],
+      "shortTitle": {
+        "ar": "نظام التنبيه بتأخر المهام",
+        "en": "Task Delay Alert System"
+      },
+      "description": {
+        "ar": "تصور لسير عمل يكتشف المهام المتأخرة ويدعم المتابعة عبر البريد الإلكتروني.",
+        "en": "A workflow concept for detecting overdue tasks and supporting timely email follow-up."
+      },
+      "technologies": [
+        {
+          "ar": "أتمتة سير العمل",
+          "en": "Workflow Automation"
+        },
+        {
+          "ar": "تنبيهات البريد الإلكتروني",
+          "en": "Email Alerts"
+        },
+        {
+          "ar": "تصميم العمليات",
+          "en": "Process Design"
+        }
+      ]
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "4d41f56a-17c1-43fc-b306-932e8c841d98",
+    "kind": "project",
+    "slug": "ai-creative-studio",
+    "sort_order": 4,
+    "data": {
+      "id": "ai-creative-studio",
+      "cover": "creative",
+      "title": {
+        "ar": "مرئيات وفيديو وإعلانات بمساعدة الذكاء الاصطناعي",
+        "en": "AI-Powered Visuals, Video & Advertising"
+      },
+      "status": {
+        "ar": "قيد التنفيذ",
+        "en": "In Progress"
+      },
+      "category": 3,
+      "sections": [
+        {
+          "body": {
+            "ar": "مجموعة تركز على المحتوى البصري بمساعدة الذكاء الاصطناعي وأفكار الفيديو والإعلانات والسرد الرقمي. ستُضاف الأعمال الفعلية عندما تتوفر.",
+            "en": "A collection focused on AI-assisted visual content, video concepts, advertising, and digital storytelling. Actual creative media will be added as it becomes available."
+          },
+          "title": {
+            "ar": "نظرة عامة",
+            "en": "Project Overview"
+          }
+        },
+        {
+          "body": {
+            "ar": "استكشاف التوجيه الإبداعي وهندسة الأوامر والتجريب البصري وإنتاج الوسائط بمساعدة الذكاء الاصطناعي. لا تُعرض أعمال عملاء خيالية أو مخرجات نهائية غير مقدمة.",
+            "en": "Exploring creative direction, prompt engineering, visual experimentation, and AI-assisted multimedia production. No fictional client work or unprovided final outputs are presented."
+          },
+          "title": {
+            "ar": "النهج الإبداعي",
+            "en": "Creative Approach"
+          }
+        }
+      ],
+      "shortTitle": {
+        "ar": "استوديو الإبداع بالذكاء الاصطناعي",
+        "en": "AI Creative Studio"
+      },
+      "description": {
+        "ar": "توجيه إبداعي وهندسة أوامر وسرد بصري بمساعدة الذكاء الاصطناعي.",
+        "en": "Creative direction, prompt engineering, and AI-assisted visual storytelling."
+      },
+      "technologies": [
+        {
+          "ar": "هندسة الأوامر",
+          "en": "Prompt Engineering"
+        },
+        {
+          "ar": "إنشاء الصور بالذكاء الاصطناعي",
+          "en": "AI Image Creation"
+        },
+        {
+          "ar": "إنشاء الفيديو بالذكاء الاصطناعي",
+          "en": "AI Video Creation"
+        },
+        {
+          "ar": "التوجيه الإبداعي",
+          "en": "Creative Direction"
+        }
+      ]
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "a7262a13-7213-4f03-a26f-3d601d13ea41",
+    "kind": "service",
+    "slug": "0",
+    "sort_order": 0,
+    "data": {
+      "name": {
+        "ar": "أتمتة سير العمل",
+        "en": "Workflow Automation"
+      },
+      "description": {
+        "ar": "تنظيم المهام المتكررة وتصميم سير عمل لتحسين المتابعة والكفاءة والتنسيق.",
+        "en": "Organizing repetitive tasks and designing workflows to improve follow-up, efficiency, and coordination."
+      }
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "1bb3acf8-72c9-4441-9f9e-e67d1fc8ef1f",
+    "kind": "service",
+    "slug": "1",
+    "sort_order": 1,
+    "data": {
+      "name": {
+        "ar": "إنشاء الصور باستخدام الذكاء الاصطناعي",
+        "en": "AI Image Creation"
+      },
+      "description": {
+        "ar": "إنشاء أفكار بصرية ومحتوى صور بمساعدة الذكاء الاصطناعي وفق توجيه إبداعي وأوامر.",
+        "en": "Creating AI-assisted visual concepts and image content based on creative direction and prompts."
+      }
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "d3caa571-5b45-4a7f-8f62-fe79caa2bb64",
+    "kind": "service",
+    "slug": "2",
+    "sort_order": 2,
+    "data": {
+      "name": {
+        "ar": "إنشاء الفيديوهات باستخدام الذكاء الاصطناعي",
+        "en": "AI Video Creation"
+      },
+      "description": {
+        "ar": "تطوير أفكار فيديو ومشاهد وسرد بصري بمساعدة الذكاء الاصطناعي.",
+        "en": "Developing AI-assisted video concepts, scenes, and visual storytelling."
+      }
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "fdc0b72a-9076-43b0-a8e4-11bbfa202115",
+    "kind": "service",
+    "slug": "3",
+    "sort_order": 3,
+    "data": {
+      "name": {
+        "ar": "إنشاء المحتوى الإعلاني باستخدام الذكاء الاصطناعي",
+        "en": "AI Advertising Content"
+      },
+      "description": {
+        "ar": "تطوير أفكار إعلانية إبداعية ومحتوى ترويجي للعلامات التجارية والمنتجات.",
+        "en": "Developing creative advertising concepts and promotional content for brands and products."
+      }
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "d97802a0-5c3e-492c-a542-aaf32ba0ac6b",
+    "kind": "service",
+    "slug": "4",
+    "sort_order": 4,
+    "data": {
+      "name": {
+        "ar": "إنشاء المواقع بمساعدة الذكاء الاصطناعي",
+        "en": "AI-Assisted Website Creation"
+      },
+      "description": {
+        "ar": "دعم تخطيط المواقع وإنشائها عبر سير عمل بمساعدة الذكاء الاصطناعي.",
+        "en": "Supporting website planning and creation with AI-assisted workflows."
+      }
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "457375ae-fd92-44a8-b974-08963f3ee1e4",
+    "kind": "service",
+    "slug": "5",
+    "sort_order": 5,
+    "data": {
+      "name": {
+        "ar": "ضمان الجودة واختبار البرمجيات",
+        "en": "QA & Software Testing"
+      },
+      "description": {
+        "ar": "إعداد حالات الاختبار واختبار تطبيقات الويب وتوثيق الأخطاء وتنظيم أنشطة ضمان الجودة.",
+        "en": "Preparing test cases, testing web applications, documenting bugs, and organizing QA activities."
+      }
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "ac2f0c5a-3ddd-4b30-8702-ccce74b4f424",
+    "kind": "service",
+    "slug": "6",
+    "sort_order": 6,
+    "data": {
+      "name": {
+        "ar": "استفسار آخر",
+        "en": "Other Inquiry"
+      },
+      "description": {
+        "ar": "أخبر براء عن طلب أو فرصة أخرى.",
+        "en": "Tell Baraa about another request or opportunity."
+      }
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "22e42742-e6d6-4404-ab45-50870e758ad0",
+    "kind": "skill_group",
+    "slug": "0",
+    "sort_order": 0,
+    "data": {
+      "note": {
+        "ar": "تُعرض اختبارات الأداء والحمل والضغط كمفاهيم تعلم، وليس كخبرة إنتاجية متقدمة.",
+        "en": "Performance, load, and stress testing are presented as learning concepts, not advanced production expertise."
+      },
+      "title": {
+        "ar": "ضمان الجودة واختبار البرمجيات",
+        "en": "QA & Software Testing"
+      },
+      "skills": [
+        {
+          "ar": "الاختبار الوظيفي",
+          "en": "Functional Testing"
+        },
+        {
+          "ar": "اختبار تطبيقات الويب",
+          "en": "Web Application Testing"
+        },
+        {
+          "ar": "اختبار تطبيقات الهاتف",
+          "en": "Mobile Application Testing"
+        },
+        {
+          "ar": "تصميم وإعداد حالات الاختبار",
+          "en": "Test Case Design & Preparation"
+        },
+        {
+          "ar": "تحديد الأخطاء والإبلاغ عنها",
+          "en": "Bug Identification & Reporting"
+        },
+        {
+          "ar": "إعادة الأخطاء وتوثيقها",
+          "en": "Bug Reproduction & Documentation"
+        },
+        {
+          "ar": "تنفيذ الاختبار وتوثيق النتائج",
+          "en": "Test Execution & Result Documentation"
+        },
+        {
+          "ar": "تتبع المشكلات ومتابعتها",
+          "en": "Issue Tracking & Follow-up"
+        },
+        {
+          "ar": "توثيق الاختبارات والتقارير",
+          "en": "Test Documentation & Reports"
+        },
+        {
+          "ar": "ضمان الجودة",
+          "en": "Quality Assurance"
+        },
+        {
+          "ar": "مفاهيم اختبار الأداء",
+          "en": "Performance Testing Concepts"
+        },
+        {
+          "ar": "مفاهيم اختبار الحمل والضغط",
+          "en": "Load & Stress Testing Concepts"
+        }
+      ],
+      "categories": [
+        {
+          "ar": "ضمان الجودة واختبار البرمجيات",
+          "en": "QA & Software Testing"
+        },
+        {
+          "ar": "اختبار الأداء",
+          "en": "Performance Testing"
+        },
+        {
+          "ar": "حالات الاختبار وتقارير الأخطاء",
+          "en": "Test Cases & Bug Reporting"
+        }
+      ],
+      "description": {
+        "ar": "اختبارات مدروسة وتوثيق واضح وبرمجيات أكثر موثوقية.",
+        "en": "Thoughtful testing. Clear documentation. More reliable software."
+      }
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "77a84a7a-6829-4320-a8a0-2f8231841216",
+    "kind": "skill_group",
+    "slug": "1",
+    "sort_order": 1,
+    "data": {
+      "note": {
+        "ar": "قدرات عملية واهتمامات بالمشاريع، وليست ادعاءات بتطوير نماذج متقدمة.",
+        "en": "Practical capabilities and project interests—not claims of advanced model development."
+      },
+      "title": {
+        "ar": "الذكاء الاصطناعي والأتمتة",
+        "en": "AI & Automation"
+      },
+      "skills": [
+        {
+          "ar": "الذكاء الاصطناعي وأتمتة سير العمل",
+          "en": "AI & Workflow Automation"
+        },
+        {
+          "ar": "هندسة الأوامر",
+          "en": "Prompt Engineering"
+        },
+        {
+          "ar": "تحليل البيانات بمساعدة الذكاء الاصطناعي",
+          "en": "AI-Assisted Data Analysis"
+        },
+        {
+          "ar": "استخراج المعلومات بالذكاء الاصطناعي",
+          "en": "AI Information Extraction"
+        },
+        {
+          "ar": "تصنيف البيانات بالذكاء الاصطناعي",
+          "en": "AI Data Classification"
+        },
+        {
+          "ar": "التحقق من مخرجات الذكاء الاصطناعي",
+          "en": "AI Output Verification"
+        },
+        {
+          "ar": "البحث بمساعدة الذكاء الاصطناعي",
+          "en": "AI-Assisted Research"
+        },
+        {
+          "ar": "إعداد التقارير بمساعدة الذكاء الاصطناعي",
+          "en": "AI-Assisted Report Generation"
+        },
+        {
+          "ar": "مراقبة سير العمل",
+          "en": "Workflow Monitoring"
+        },
+        {
+          "ar": "تحسين العمليات",
+          "en": "Process Improvement"
+        },
+        {
+          "ar": "إنشاء الصور بمساعدة الذكاء الاصطناعي",
+          "en": "AI-Assisted Image Creation"
+        },
+        {
+          "ar": "إنشاء الفيديو بمساعدة الذكاء الاصطناعي",
+          "en": "AI-Assisted Video Creation"
+        },
+        {
+          "ar": "المحتوى الإعلاني بالذكاء الاصطناعي",
+          "en": "AI Advertising Content"
+        }
+      ],
+      "categories": [
+        {
+          "ar": "الذكاء الاصطناعي وهندسة الأوامر",
+          "en": "AI & Prompt Engineering"
+        },
+        {
+          "ar": "أتمتة سير العمل",
+          "en": "Workflow Automation"
+        }
+      ],
+      "description": {
+        "ar": "ذكاء اصطناعي عملي وتفكير إبداعي وسير عمل هادف.",
+        "en": "Practical AI, creative thinking, and workflows with purpose."
+      }
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "3e5a228e-7fac-48f3-8b63-021e48e02a9f",
+    "kind": "skill_group",
+    "slug": "2",
+    "sort_order": 2,
+    "data": {
+      "title": {
+        "ar": "تحليل الأنظمة والتوثيق",
+        "en": "System Analysis & Documentation"
+      },
+      "skills": [
+        {
+          "ar": "تحليل المتطلبات",
+          "en": "Requirements Analysis"
+        },
+        {
+          "ar": "توثيق عمليات الأنظمة",
+          "en": "System Process Documentation"
+        },
+        {
+          "ar": "تحليل سير العمل",
+          "en": "Workflow Analysis"
+        },
+        {
+          "ar": "التوثيق التقني",
+          "en": "Technical Documentation"
+        },
+        {
+          "ar": "التقارير وتنظيم البيانات",
+          "en": "Reporting & Data Organization"
+        },
+        {
+          "ar": "متابعة المشكلات",
+          "en": "Issue Follow-up"
+        },
+        {
+          "ar": "التنسيق بين الفرق",
+          "en": "Cross-Team Coordination"
+        },
+        {
+          "ar": "تحسين العمليات",
+          "en": "Process Improvement"
+        }
+      ],
+      "categories": [
+        {
+          "ar": "التوثيق التقني",
+          "en": "Technical Documentation"
+        }
+      ],
+      "description": {
+        "ar": "تحويل المتطلبات المعقدة إلى معلومات منظمة وقابلة للتنفيذ.",
+        "en": "Turning complex requirements into organized, actionable information."
+      }
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  },
+  {
+    "id": "a86fc40b-b8e9-4c75-8f35-58b1844ac6c0",
+    "kind": "skill_group",
+    "slug": "3",
+    "sort_order": 3,
+    "data": {
+      "title": {
+        "ar": "هندسة البرمجيات وأساسيات الواجهات",
+        "en": "Software Engineering & Front-End Fundamentals"
+      },
+      "skills": [
+        {
+          "ar": "أساسيات هندسة البرمجيات",
+          "en": "Software Engineering Fundamentals"
+        },
+        {
+          "ar": "HTML",
+          "en": "HTML"
+        },
+        {
+          "ar": "CSS",
+          "en": "CSS"
+        },
+        {
+          "ar": "أساسيات تطوير الواجهات الأمامية",
+          "en": "Front-End Development Fundamentals"
+        }
+      ],
+      "categories": [
+        {
+          "ar": "هندسة البرمجيات",
+          "en": "Software Engineering"
+        }
+      ],
+      "description": {
+        "ar": "أساس في التفكير البرمجي ومبادئ تطوير الويب.",
+        "en": "A foundation in software thinking and the essentials of the web."
+      }
+    },
+    "published": true,
+    "created_at": "2026-11-18T17:22:30.826348+00:00",
+    "updated_at": "2026-11-18T17:22:30.826348+00:00"
+  }
+]

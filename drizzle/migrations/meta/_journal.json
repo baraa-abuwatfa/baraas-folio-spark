@@ -22,6 +22,20 @@
       "when": 1796404724460,
       "tag": "0002_tighten_content_read_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796804004373,
+      "tag": "0003_cms_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796804051068,
+      "tag": "0004_cms_atomic_order",
+      "breakpoints": true
     }
   ]
 }

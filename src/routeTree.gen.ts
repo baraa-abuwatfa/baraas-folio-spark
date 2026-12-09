@@ -21,6 +21,7 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as ApiInquiryRouteImport } from './routes/api.inquiry'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsProjectIdRouteImport } from './routes/projects.$projectId'
+import { Route as ApiPublicMediaAssetIdRouteImport } from './routes/api/public/media/$assetId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -81,6 +82,11 @@ const ProjectsProjectIdRoute = ProjectsProjectIdRouteImport.update({
   path: '/$projectId',
   getParentRoute: () => ProjectsRoute,
 } as any)
+const ApiPublicMediaAssetIdRoute = ApiPublicMediaAssetIdRouteImport.update({
+  id: '/api/public/media/$assetId',
+  path: '/api/public/media/$assetId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/api/inquiry': typeof ApiInquiryRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/api/public/media/$assetId': typeof ApiPublicMediaAssetIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByTo {
   '/api/inquiry': typeof ApiInquiryRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
   '/projects': typeof ProjectsIndexRoute
+  '/api/public/media/$assetId': typeof ApiPublicMediaAssetIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/api/inquiry': typeof ApiInquiryRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/api/public/media/$assetId': typeof ApiPublicMediaAssetIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -136,6 +145,7 @@ export interface FileRouteTypes {
     | '/api/inquiry'
     | '/projects/$projectId'
     | '/projects/'
+    | '/api/public/media/$assetId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -148,6 +158,7 @@ export interface FileRouteTypes {
     | '/api/inquiry'
     | '/projects/$projectId'
     | '/projects'
+    | '/api/public/media/$assetId'
   id:
     | '__root__'
     | '/'
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
     | '/api/inquiry'
     | '/projects/$projectId'
     | '/projects/'
+    | '/api/public/media/$assetId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -174,6 +186,7 @@ export interface RootRouteChildren {
   ProjectsRoute: typeof ProjectsRouteWithChildren
   SkillsRoute: typeof SkillsRoute
   ApiInquiryRoute: typeof ApiInquiryRoute
+  ApiPublicMediaAssetIdRoute: typeof ApiPublicMediaAssetIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -262,6 +275,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdRouteImport
       parentRoute: typeof ProjectsRoute
     }
+    '/api/public/media/$assetId': {
+      id: '/api/public/media/$assetId'
+      path: '/api/public/media/$assetId'
+      fullPath: '/api/public/media/$assetId'
+      preLoaderRoute: typeof ApiPublicMediaAssetIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -300,6 +320,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsRoute: ProjectsRouteWithChildren,
   SkillsRoute: SkillsRoute,
   ApiInquiryRoute: ApiInquiryRoute,
+  ApiPublicMediaAssetIdRoute: ApiPublicMediaAssetIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

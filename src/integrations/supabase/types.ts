@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       content_items: {
         Row: {
+          category_id: string | null
           created_at: string
           data: NonNullable<Json>
           id: string
@@ -27,6 +28,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          category_id?: string | null
           created_at?: string
           data: NonNullable<Json>
           id?: string
@@ -37,6 +39,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          category_id?: string | null
           created_at?: string
           data?: NonNullable<Json>
           id?: string
@@ -44,6 +47,82 @@ export type Database = {
           published?: boolean
           slug?: string
           sort_order?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "content_items_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "content_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      content_media: {
+        Row: {
+          asset_id: string
+          content_id: string
+          visible: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          asset_id: string
+          content_id: string
+          visible?: boolean
+        }
+        Update: {
+          asset_id?: string
+          content_id?: string
+          visible?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "content_media_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "content_media_content_id_fkey"
+            columns: ["content_id"]
+            isOneToOne: false
+            referencedRelation: "content_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      media_assets: {
+        Row: {
+          alt: NonNullable<Json>
+          created_at: string
+          filename: string
+          id: string
+          mime_type: string
+          size_bytes: number
+          storage_path: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          alt?: NonNullable<Json>
+          created_at?: string
+          filename: string
+          id?: string
+          mime_type: string
+          size_bytes: number
+          storage_path: string
+          updated_at?: string
+        }
+        Update: {
+          alt?: NonNullable<Json>
+          created_at?: string
+          filename?: string
+          id?: string
+          mime_type?: string
+          size_bytes?: number
+          storage_path?: string
           updated_at?: string
         }
         Relationships: []
@@ -72,6 +151,17 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      cms_asset_refs: {
+        Args: { payload: Json }
+        Returns: {
+          asset_id: string
+          visible: boolean
+        }[]
+      }
+      cms_reorder: {
+        Args: { _ids: string[]; _kind: string; _versions: Json }
+        Returns: undefined
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
