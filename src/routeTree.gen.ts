@@ -21,6 +21,19 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as ApiInquiryRouteImport } from './routes/api.inquiry'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsProjectIdRouteImport } from './routes/projects.$projectId'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin.categories'
+import { Route as AuthenticatedAdminExperienceRouteImport } from './routes/_authenticated/admin.experience'
+import { Route as AuthenticatedAdminMediaRouteImport } from './routes/_authenticated/admin.media'
+import { Route as AuthenticatedAdminProfileLinksRouteImport } from './routes/_authenticated/admin.profile-links'
+import { Route as AuthenticatedAdminProjectsRouteImport } from './routes/_authenticated/admin.projects'
+import { Route as AuthenticatedAdminServicesRouteImport } from './routes/_authenticated/admin.services'
+import { Route as AuthenticatedAdminSkillsRouteImport } from './routes/_authenticated/admin.skills'
+import { Route as AuthenticatedAdminPagesAboutRouteImport } from './routes/_authenticated/admin.pages.about'
+import { Route as AuthenticatedAdminPagesHomeRouteImport } from './routes/_authenticated/admin.pages.home'
+import { Route as AuthenticatedAdminProjectsIndexRouteImport } from './routes/_authenticated/admin.projects.index'
+import { Route as AuthenticatedAdminProjectsItemIdRouteImport } from './routes/_authenticated/admin.projects.$itemId'
+import { Route as AuthenticatedAdminProjectsNewRouteImport } from './routes/_authenticated/admin.projects.new'
 import { Route as ApiPublicMediaAssetIdRouteImport } from './routes/api/public/media/$assetId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -82,6 +95,82 @@ const ProjectsProjectIdRoute = ProjectsProjectIdRouteImport.update({
   path: '/$projectId',
   getParentRoute: () => ProjectsRoute,
 } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminCategoriesRoute =
+  AuthenticatedAdminCategoriesRouteImport.update({
+    id: '/categories',
+    path: '/categories',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminExperienceRoute =
+  AuthenticatedAdminExperienceRouteImport.update({
+    id: '/experience',
+    path: '/experience',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminMediaRoute = AuthenticatedAdminMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminProfileLinksRoute =
+  AuthenticatedAdminProfileLinksRouteImport.update({
+    id: '/profile-links',
+    path: '/profile-links',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminProjectsRoute =
+  AuthenticatedAdminProjectsRouteImport.update({
+    id: '/projects',
+    path: '/projects',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminServicesRoute =
+  AuthenticatedAdminServicesRouteImport.update({
+    id: '/services',
+    path: '/services',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminSkillsRoute =
+  AuthenticatedAdminSkillsRouteImport.update({
+    id: '/skills',
+    path: '/skills',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminPagesAboutRoute =
+  AuthenticatedAdminPagesAboutRouteImport.update({
+    id: '/pages/about',
+    path: '/pages/about',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminPagesHomeRoute =
+  AuthenticatedAdminPagesHomeRouteImport.update({
+    id: '/pages/home',
+    path: '/pages/home',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminProjectsIndexRoute =
+  AuthenticatedAdminProjectsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedAdminProjectsRoute,
+  } as any)
+const AuthenticatedAdminProjectsItemIdRoute =
+  AuthenticatedAdminProjectsItemIdRouteImport.update({
+    id: '/$itemId',
+    path: '/$itemId',
+    getParentRoute: () => AuthenticatedAdminProjectsRoute,
+  } as any)
+const AuthenticatedAdminProjectsNewRoute =
+  AuthenticatedAdminProjectsNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedAdminProjectsRoute,
+  } as any)
 const ApiPublicMediaAssetIdRoute = ApiPublicMediaAssetIdRouteImport.update({
   id: '/api/public/media/$assetId',
   path: '/api/public/media/$assetId',
@@ -96,11 +185,24 @@ export interface FileRoutesByFullPath {
   '/experience': typeof ExperienceRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/skills': typeof SkillsRoute
-  '/admin': typeof AuthenticatedAdminRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/api/inquiry': typeof ApiInquiryRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
+  '/admin/experience': typeof AuthenticatedAdminExperienceRoute
+  '/admin/media': typeof AuthenticatedAdminMediaRoute
+  '/admin/profile-links': typeof AuthenticatedAdminProfileLinksRoute
+  '/admin/projects': typeof AuthenticatedAdminProjectsRouteWithChildren
+  '/admin/services': typeof AuthenticatedAdminServicesRoute
+  '/admin/skills': typeof AuthenticatedAdminSkillsRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/admin/pages/about': typeof AuthenticatedAdminPagesAboutRoute
+  '/admin/pages/home': typeof AuthenticatedAdminPagesHomeRoute
+  '/admin/projects/$itemId': typeof AuthenticatedAdminProjectsItemIdRoute
+  '/admin/projects/new': typeof AuthenticatedAdminProjectsNewRoute
   '/api/public/media/$assetId': typeof ApiPublicMediaAssetIdRoute
+  '/admin/projects/': typeof AuthenticatedAdminProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -109,11 +211,22 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/experience': typeof ExperienceRoute
   '/skills': typeof SkillsRoute
-  '/admin': typeof AuthenticatedAdminRoute
   '/api/inquiry': typeof ApiInquiryRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
   '/projects': typeof ProjectsIndexRoute
+  '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
+  '/admin/experience': typeof AuthenticatedAdminExperienceRoute
+  '/admin/media': typeof AuthenticatedAdminMediaRoute
+  '/admin/profile-links': typeof AuthenticatedAdminProfileLinksRoute
+  '/admin/services': typeof AuthenticatedAdminServicesRoute
+  '/admin/skills': typeof AuthenticatedAdminSkillsRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
+  '/admin/pages/about': typeof AuthenticatedAdminPagesAboutRoute
+  '/admin/pages/home': typeof AuthenticatedAdminPagesHomeRoute
+  '/admin/projects/$itemId': typeof AuthenticatedAdminProjectsItemIdRoute
+  '/admin/projects/new': typeof AuthenticatedAdminProjectsNewRoute
   '/api/public/media/$assetId': typeof ApiPublicMediaAssetIdRoute
+  '/admin/projects': typeof AuthenticatedAdminProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -125,11 +238,24 @@ export interface FileRoutesById {
   '/experience': typeof ExperienceRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/skills': typeof SkillsRoute
-  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/api/inquiry': typeof ApiInquiryRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
+  '/_authenticated/admin/experience': typeof AuthenticatedAdminExperienceRoute
+  '/_authenticated/admin/media': typeof AuthenticatedAdminMediaRoute
+  '/_authenticated/admin/profile-links': typeof AuthenticatedAdminProfileLinksRoute
+  '/_authenticated/admin/projects': typeof AuthenticatedAdminProjectsRouteWithChildren
+  '/_authenticated/admin/services': typeof AuthenticatedAdminServicesRoute
+  '/_authenticated/admin/skills': typeof AuthenticatedAdminSkillsRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/admin/pages/about': typeof AuthenticatedAdminPagesAboutRoute
+  '/_authenticated/admin/pages/home': typeof AuthenticatedAdminPagesHomeRoute
+  '/_authenticated/admin/projects/$itemId': typeof AuthenticatedAdminProjectsItemIdRoute
+  '/_authenticated/admin/projects/new': typeof AuthenticatedAdminProjectsNewRoute
   '/api/public/media/$assetId': typeof ApiPublicMediaAssetIdRoute
+  '/_authenticated/admin/projects/': typeof AuthenticatedAdminProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -145,7 +271,20 @@ export interface FileRouteTypes {
     | '/api/inquiry'
     | '/projects/$projectId'
     | '/projects/'
+    | '/admin/categories'
+    | '/admin/experience'
+    | '/admin/media'
+    | '/admin/profile-links'
+    | '/admin/projects'
+    | '/admin/services'
+    | '/admin/skills'
+    | '/admin/'
+    | '/admin/pages/about'
+    | '/admin/pages/home'
+    | '/admin/projects/$itemId'
+    | '/admin/projects/new'
     | '/api/public/media/$assetId'
+    | '/admin/projects/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -154,11 +293,22 @@ export interface FileRouteTypes {
     | '/contact'
     | '/experience'
     | '/skills'
-    | '/admin'
     | '/api/inquiry'
     | '/projects/$projectId'
     | '/projects'
+    | '/admin/categories'
+    | '/admin/experience'
+    | '/admin/media'
+    | '/admin/profile-links'
+    | '/admin/services'
+    | '/admin/skills'
+    | '/admin'
+    | '/admin/pages/about'
+    | '/admin/pages/home'
+    | '/admin/projects/$itemId'
+    | '/admin/projects/new'
     | '/api/public/media/$assetId'
+    | '/admin/projects'
   id:
     | '__root__'
     | '/'
@@ -173,7 +323,20 @@ export interface FileRouteTypes {
     | '/api/inquiry'
     | '/projects/$projectId'
     | '/projects/'
+    | '/_authenticated/admin/categories'
+    | '/_authenticated/admin/experience'
+    | '/_authenticated/admin/media'
+    | '/_authenticated/admin/profile-links'
+    | '/_authenticated/admin/projects'
+    | '/_authenticated/admin/services'
+    | '/_authenticated/admin/skills'
+    | '/_authenticated/admin/'
+    | '/_authenticated/admin/pages/about'
+    | '/_authenticated/admin/pages/home'
+    | '/_authenticated/admin/projects/$itemId'
+    | '/_authenticated/admin/projects/new'
     | '/api/public/media/$assetId'
+    | '/_authenticated/admin/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -275,6 +438,97 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdRouteImport
       parentRoute: typeof ProjectsRoute
     }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/categories': {
+      id: '/_authenticated/admin/categories'
+      path: '/categories'
+      fullPath: '/admin/categories'
+      preLoaderRoute: typeof AuthenticatedAdminCategoriesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/experience': {
+      id: '/_authenticated/admin/experience'
+      path: '/experience'
+      fullPath: '/admin/experience'
+      preLoaderRoute: typeof AuthenticatedAdminExperienceRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/media': {
+      id: '/_authenticated/admin/media'
+      path: '/media'
+      fullPath: '/admin/media'
+      preLoaderRoute: typeof AuthenticatedAdminMediaRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/profile-links': {
+      id: '/_authenticated/admin/profile-links'
+      path: '/profile-links'
+      fullPath: '/admin/profile-links'
+      preLoaderRoute: typeof AuthenticatedAdminProfileLinksRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/projects': {
+      id: '/_authenticated/admin/projects'
+      path: '/projects'
+      fullPath: '/admin/projects'
+      preLoaderRoute: typeof AuthenticatedAdminProjectsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/services': {
+      id: '/_authenticated/admin/services'
+      path: '/services'
+      fullPath: '/admin/services'
+      preLoaderRoute: typeof AuthenticatedAdminServicesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/skills': {
+      id: '/_authenticated/admin/skills'
+      path: '/skills'
+      fullPath: '/admin/skills'
+      preLoaderRoute: typeof AuthenticatedAdminSkillsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/pages/about': {
+      id: '/_authenticated/admin/pages/about'
+      path: '/pages/about'
+      fullPath: '/admin/pages/about'
+      preLoaderRoute: typeof AuthenticatedAdminPagesAboutRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/pages/home': {
+      id: '/_authenticated/admin/pages/home'
+      path: '/pages/home'
+      fullPath: '/admin/pages/home'
+      preLoaderRoute: typeof AuthenticatedAdminPagesHomeRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/projects/': {
+      id: '/_authenticated/admin/projects/'
+      path: '/'
+      fullPath: '/admin/projects/'
+      preLoaderRoute: typeof AuthenticatedAdminProjectsIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminProjectsRoute
+    }
+    '/_authenticated/admin/projects/$itemId': {
+      id: '/_authenticated/admin/projects/$itemId'
+      path: '/$itemId'
+      fullPath: '/admin/projects/$itemId'
+      preLoaderRoute: typeof AuthenticatedAdminProjectsItemIdRouteImport
+      parentRoute: typeof AuthenticatedAdminProjectsRoute
+    }
+    '/_authenticated/admin/projects/new': {
+      id: '/_authenticated/admin/projects/new'
+      path: '/new'
+      fullPath: '/admin/projects/new'
+      preLoaderRoute: typeof AuthenticatedAdminProjectsNewRouteImport
+      parentRoute: typeof AuthenticatedAdminProjectsRoute
+    }
     '/api/public/media/$assetId': {
       id: '/api/public/media/$assetId'
       path: '/api/public/media/$assetId'
@@ -285,12 +539,60 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedAdminProjectsRouteChildren {
+  AuthenticatedAdminProjectsItemIdRoute: typeof AuthenticatedAdminProjectsItemIdRoute
+  AuthenticatedAdminProjectsNewRoute: typeof AuthenticatedAdminProjectsNewRoute
+  AuthenticatedAdminProjectsIndexRoute: typeof AuthenticatedAdminProjectsIndexRoute
+}
+
+const AuthenticatedAdminProjectsRouteChildren: AuthenticatedAdminProjectsRouteChildren =
+  {
+    AuthenticatedAdminProjectsItemIdRoute:
+      AuthenticatedAdminProjectsItemIdRoute,
+    AuthenticatedAdminProjectsNewRoute: AuthenticatedAdminProjectsNewRoute,
+    AuthenticatedAdminProjectsIndexRoute: AuthenticatedAdminProjectsIndexRoute,
+  }
+
+const AuthenticatedAdminProjectsRouteWithChildren =
+  AuthenticatedAdminProjectsRoute._addFileChildren(
+    AuthenticatedAdminProjectsRouteChildren,
+  )
+
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminCategoriesRoute: typeof AuthenticatedAdminCategoriesRoute
+  AuthenticatedAdminExperienceRoute: typeof AuthenticatedAdminExperienceRoute
+  AuthenticatedAdminMediaRoute: typeof AuthenticatedAdminMediaRoute
+  AuthenticatedAdminProfileLinksRoute: typeof AuthenticatedAdminProfileLinksRoute
+  AuthenticatedAdminProjectsRoute: typeof AuthenticatedAdminProjectsRouteWithChildren
+  AuthenticatedAdminServicesRoute: typeof AuthenticatedAdminServicesRoute
+  AuthenticatedAdminSkillsRoute: typeof AuthenticatedAdminSkillsRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminPagesAboutRoute: typeof AuthenticatedAdminPagesAboutRoute
+  AuthenticatedAdminPagesHomeRoute: typeof AuthenticatedAdminPagesHomeRoute
+}
+
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminCategoriesRoute: AuthenticatedAdminCategoriesRoute,
+  AuthenticatedAdminExperienceRoute: AuthenticatedAdminExperienceRoute,
+  AuthenticatedAdminMediaRoute: AuthenticatedAdminMediaRoute,
+  AuthenticatedAdminProfileLinksRoute: AuthenticatedAdminProfileLinksRoute,
+  AuthenticatedAdminProjectsRoute: AuthenticatedAdminProjectsRouteWithChildren,
+  AuthenticatedAdminServicesRoute: AuthenticatedAdminServicesRoute,
+  AuthenticatedAdminSkillsRoute: AuthenticatedAdminSkillsRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  AuthenticatedAdminPagesAboutRoute: AuthenticatedAdminPagesAboutRoute,
+  AuthenticatedAdminPagesHomeRoute: AuthenticatedAdminPagesHomeRoute,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
+
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
 }
 
 const AuthenticatedRouteRouteWithChildren =

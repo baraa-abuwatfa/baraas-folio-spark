@@ -1,12 +1,19 @@
 export type Language = "en" | "ar";
 export type Bilingual = { en: string; ar: string };
 export const bi = (en: string, ar: string): Bilingual => ({ en, ar });
+export interface ProfileLink { id:string;type:"email"|"github"|"linkedin"|"other";label:Bilingual;value:string;published:boolean; }
 export interface Identity {
+  links?:ProfileLink[];
+  cvAssetId?:string;
   email: string;
   linkedin: string;
   github: string;
 }
 export interface Project {
+  assetId?:string;
+  alt?:Bilingual;
+  github?:string;
+  demo?:string;
   id: string;
   title: Bilingual;
   shortTitle: Bilingual;
@@ -16,9 +23,10 @@ export interface Project {
   technologies: Bilingual[];
   status: Bilingual;
   doc?: string;
-  sections: { title: Bilingual; body: Bilingual }[];
+  sections: { title: Bilingual; body: Bilingual; published?:boolean }[];
 }
 export interface Service {
+  id?:string;
   name: Bilingual;
   description: Bilingual;
 }
@@ -32,11 +40,13 @@ export interface SkillGroup {
 export interface ExperienceEntry {
   title: Bilingual;
   org: Bilingual;
-  period: string;
+  period: string | Bilingual;
   kind: "work" | "training";
   points: Bilingual[];
 }
 export interface PortfolioContent {
+  pages?:{home?:import("./page-content").PageContent;about?:import("./page-content").PageContent};
+  featuredSkills?:{title:Bilingual;description:Bilingual}[];
   identity: Identity;
   categories: Bilingual[];
   projects: Project[];

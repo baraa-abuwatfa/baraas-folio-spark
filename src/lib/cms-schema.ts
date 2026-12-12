@@ -17,10 +17,12 @@ export const cmsSchemas = {
 } as const;
 export type CmsKind=keyof typeof cmsSchemas;
 export const cmsKinds=Object.keys(cmsSchemas) as CmsKind[];
-export type CmsData=Record<string,unknown>;
+export type CmsValue=string|number|boolean|null|CmsData|CmsValue[];
+export type CmsData={[key:string]:CmsValue};
+const cmsValueSchema:z.ZodType<CmsValue>=z.lazy(()=>z.union([z.string(),z.number(),z.boolean(),z.null(),z.array(cmsValueSchema),z.record(cmsValueSchema)]));
 export interface CmsRow {id:string;kind:string;slug:string;sort_order:number;published:boolean;data:CmsData;updated_at:string;category_id:string|null}
 export function validateContent(kind:string,data:unknown){const schema=cmsSchemas[kind as CmsKind];if(!schema)throw new Error('Unsupported content section');return schema.parse(data)}
-export const saveSchema=z.object({id:z.string().uuid().optional(),kind:z.enum(['project','service','category','skill_group','experience','identity','home','about','featured_skill']),slug:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(120),published:z.boolean(),sort_order:z.number().int().min(0),category_id:z.string().uuid().nullable(),updated_at:z.string().optional(),data:z.record(z.unknown())});
+export const saveSchema=z.object({id:z.string().uuid().optional(),kind:z.enum(['project','service','category','skill_group','experience','identity','home','about','featured_skill']),slug:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(120),published:z.boolean(),sort_order:z.number().int().min(0),category_id:z.string().uuid().nullable(),updated_at:z.string().optional(),data:z.record(cmsValueSchema)});
 export const deleteSchema=z.object({id:z.string().uuid(),updated_at:z.string()});
 export const reorderSchema=z.object({kind:z.string(),ids:z.array(z.string().uuid()).max(500),versions:z.record(z.string())});
 export const MAX_UPLOAD_BYTES=20*1024*1024;

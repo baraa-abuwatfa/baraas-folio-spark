@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -132,6 +133,7 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
+  const location = useLocation();
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   useEffect(() => {
@@ -147,9 +149,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <LanguageProvider>
-        <PortfolioLayout>
-          <Outlet />
-        </PortfolioLayout>
+        {location.pathname.startsWith('/admin') ? <Outlet /> : <PortfolioLayout><Outlet /></PortfolioLayout>}
       </LanguageProvider>
     </QueryClientProvider>
   );

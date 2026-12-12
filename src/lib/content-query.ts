@@ -5,6 +5,8 @@ export const contentQuery = queryOptions({
   queryKey: ["portfolio-content"],
   queryFn: () => getPublicContent(),
   staleTime: 60_000,
+  refetchInterval: 60_000,
+  refetchOnWindowFocus: "always",
 });
 
 export function useContent() {

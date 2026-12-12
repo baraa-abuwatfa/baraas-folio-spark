@@ -12,9 +12,9 @@ export const listCmsContent=createServerFn({method:'GET'}).middleware([requireSu
 export const saveCmsContent=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(v=>saveSchema.parse(v)).handler(async({data,context})=>{
  await checkAdmin(context.supabase,context.userId);
  const clean=validateContent(data.kind,data.data);
- if(data.kind==='project' && clean.id!==data.slug)throw new Error('Project ID must match its URL');
+ if(data.kind==='project' && ('id' in clean ? clean.id : '')!==data.slug)throw new Error('Project ID must match its URL');
  if(data.id && !data.updated_at)throw new Error('Reload this item before saving');
- const payload={kind:data.kind,slug:data.slug,data:clean as Json,sort_order:data.sort_order,published:data.published,category_id:data.category_id};
+ const payload={kind:data.kind,slug:data.slug,data:clean as NonNullable<Json>,sort_order:data.sort_order,published:data.published,category_id:data.category_id};
  const result=data.id ? await context.supabase.from('content_items').update(payload).eq('id',data.id).eq('updated_at',data.updated_at??'').select('*').maybeSingle() : await context.supabase.from('content_items').insert(payload).select('*').single();
  if(result.error){if(result.error.code==='23505')throw new Error('This URL is already in use');if(result.error.message.includes('category'))throw new Error('Reassign projects or choose a published category');if(result.error.code==='23503')throw new Error('Referenced category or file is unavailable');throw new Error('Content could not be saved')}
  if(!result.data)throw new Error('This item changed elsewhere. Reload before saving');

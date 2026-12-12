@@ -1,42 +1,12 @@
-import { createServerFn } from "@tanstack/react-start";
-import { createClient } from "@supabase/supabase-js";
-import type { Database } from "@/integrations/supabase/types";
-import type { PortfolioContent } from "@/lib/portfolio-data";
-
-/** Public read of published portfolio content. RLS limits anonymous reads to published rows. */
-export const getPublicContent = createServerFn({ method: "GET" }).handler(
-  async (): Promise<PortfolioContent> => {
-    const url = process.env["SUPABASE_URL"]!;
-    const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-    const client = createClient<Database>(url, key, {
-      auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
-      global: {
-        fetch: (input, init) => {
-          const h = new Headers(init?.headers);
-          if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`)
-            h.delete("Authorization");
-          h.set("apikey", key);
-          return fetch(input, { ...init, headers: h });
-        },
-      },
-    });
-    const { data, error } = await client
-      .from("content_items")
-      .select("kind, slug, data")
-      .eq("published", true)
-      .order("sort_order");
-    if (error) throw new Error("Portfolio content could not be loaded.");
-    const of = <T,>(kind: string) =>
-      (data ?? []).filter((row) => row.kind === kind).map((row) => row.data as unknown as T);
-    const identity = of<PortfolioContent["identity"]>("identity")[0];
-    if (!identity) throw new Error("Portfolio content is missing.");
-    return {
-      identity,
-      categories: of("category"),
-      projects: of("project"),
-      services: of("service"),
-      skillGroups: of("skill_group"),
-      experience: of("experience"),
-    };
-  },
-);
+import {createServerFn} from '@tanstack/react-start';
+import type {PortfolioContent,Project,Identity} from './portfolio-data';
+export const getPublicContent=createServerFn({method:'GET'}).handler(async():Promise<PortfolioContent>=>{
+ const {publicClient}=await import('./public-client.server');const client=publicClient();
+ const {data,error}=await client.from('content_items').select('id,kind,slug,data,category_id').eq('published',true).order('sort_order').order('id').limit(500);
+ if(error)throw new Error('Portfolio content could not be loaded.');
+ const rows=data??[];const of=<T,>(kind:string)=>rows.filter(r=>r.kind===kind).map(r=>r.data as unknown as T);
+ const cats=rows.filter(r=>r.kind==='category');const orderedCats=[...cats.filter(c=>c.slug==='0'),...cats.filter(c=>c.slug!=='0')];
+ const identity=of<Identity>('identity')[0]??{email:'',github:'',linkedin:'',links:[]};
+ const projects=rows.filter(r=>r.kind==='project').map(r=>({...r.data as unknown as Project,category:orderedCats.findIndex(c=>c.id===r.category_id)}));
+ return {identity,categories:orderedCats.map(r=>r.data as unknown as PortfolioContent['categories'][number]),projects,services:rows.filter(r=>r.kind==='service').map(r=>({...r.data as unknown as PortfolioContent['services'][number],id:r.id})),skillGroups:of('skill_group'),experience:of('experience'),pages:{...(of<NonNullable<PortfolioContent['pages']>['home']>('home')[0]?{home:of<NonNullable<PortfolioContent['pages']>['home']>('home')[0]}:{}),...(of<NonNullable<PortfolioContent['pages']>['about']>('about')[0]?{about:of<NonNullable<PortfolioContent['pages']>['about']>('about')[0]}:{})},featuredSkills:of('featured_skill')};
+});
