@@ -1,3 +1,5 @@
+import {useLanguage} from "@/components/portfolio-language";
+import {bi} from "@/lib/portfolio-data";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
@@ -21,6 +23,8 @@ export const Route = createFileRoute("/auth")({
 });
 
 function AuthPage() {
+  const {t,language}=useLanguage();
+  const w=(en:string,ar:string)=>t(bi(en,ar));
   const navigate = useNavigate();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
@@ -34,7 +38,7 @@ function AuthPage() {
     if (mode === "signin") {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       setBusy(false);
-      if (error) return setMessage("Sign-in failed. Check your email and password.");
+      if (error) return setMessage(w("Sign-in failed. Check your email and password.","فشل تسجيل الدخول. تحقق من البريد وكلمة المرور."));
       navigate({ to: "/admin" });
     } else {
       const { error } = await supabase.auth.signUp({
@@ -43,31 +47,31 @@ function AuthPage() {
         options: { emailRedirectTo: `${window.location.origin}/auth` },
       });
       setBusy(false);
-      if (error) return setMessage(error.message);
-      setMessage("Check your email to confirm your account, then sign in.");
+      if (error) return setMessage(w("Account creation failed. Please retry.","تعذر إنشاء الحساب. حاول مجددًا."));
+      setMessage(w("Check your email to confirm your account, then sign in.","راجع بريدك لتأكيد الحساب ثم سجل الدخول."));
     }
   }
   return (
-    <section className="section reveal" dir="ltr">
+    <section className="section reveal" dir={language==='ar'?'rtl':'ltr'}>
       <div className="container max-w-md">
-        <span className="section-kicker">PRIVATE AREA</span>
-        <h1 className="page-title">{mode === "signin" ? "Admin sign in" : "Create admin account"}</h1>
+        <span className="section-kicker">{w("PRIVATE AREA","منطقة خاصة")}</span>
+        <h1 className="page-title">{mode === "signin" ? w("Admin sign in","دخول المسؤول") : w("Create admin account","إنشاء حساب المسؤول")}</h1>
         <form onSubmit={submit} className="mt-6 grid gap-4">
           <div className="grid gap-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">{w("Email","البريد الإلكتروني")}</Label>
             <Input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password">{w("Password","كلمة المرور")}</Label>
             <Input id="password" type="password" minLength={8} required autoComplete={mode === "signin" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
           {message && <p role="status" className="text-sm">{message}</p>}
           <Button type="submit" disabled={busy}>
-            {busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Create account"}
+            {busy ? w("Please wait…","يرجى الانتظار…") : mode === "signin" ? w("Sign in","تسجيل الدخول") : w("Create account","إنشاء حساب")}
           </Button>
-          <button type="button" className="text-link justify-self-start" onClick={() => setMode(mode === "signin" ? "signup" : "signin")}>
-            {mode === "signin" ? "First time? Create the admin account" : "Already have an account? Sign in"}
-          </button>
+          <Button variant="ghost" type="button" className="text-link justify-self-start" onClick={() => setMode(mode === "signin" ? "signup" : "signin")}>
+            {mode === "signin" ? w("First time? Create the admin account","أول مرة؟ أنشئ حساب المسؤول") : w("Already have an account? Sign in","لديك حساب؟ سجل الدخول")}
+          </Button>
         </form>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import {mediaUrl} from "@/lib/page-content";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -15,6 +16,7 @@ import { useContent } from "@/lib/content-query";
 import { useLanguage } from "./portfolio-language";
 export function ProjectCover({ project, detail = false }: { project: Project; detail?: boolean }) {
   const { t } = useLanguage();
+  if (project.assetId) return <div className={`project-cover ${detail?"detail-cover":""}`}><img src={mediaUrl(project.assetId)} alt={t(project.alt??project.title)} loading={detail?"eager":"lazy"} className="project-uploaded-image"/></div>;
   return (
     <div
       className={`project-cover cover-${project.cover} ${detail ? "detail-cover" : ""}`}
@@ -172,6 +174,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         <p>{t(project.description)}</p>
       </header>
       <ProjectCover project={project} detail />
+      {(project.github||project.demo)&&<div className="documentation-actions mt-4">{project.github&&<Button asChild variant="outline"><a href={project.github} target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRight/></a></Button>}{project.demo&&<Button asChild><a href={project.demo} target="_blank" rel="noopener noreferrer">{t(bi('Live Demo','عرض مباشر'))}<ArrowUpRight/></a></Button>}</div>}
       <div className="detail-layout">
         <aside className="detail-sidebar">
           <div>
@@ -192,7 +195,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           </div>
         </aside>
         <div>
-          {project.sections.map((section, index) => (
+          {project.sections.filter(section=>section.published!==false).map((section, index) => (
             <section className="detail-section" key={index}>
               <h2>{t(section.title)}</h2>
               <p>{t(section.body)}</p>

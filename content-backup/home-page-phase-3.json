@@ -1,0 +1,244 @@
+{
+  "fields": [
+    {
+      "key": "software_quality_possibility",
+      "value": {
+        "en": "SOFTWARE · QUALITY · POSSIBILITY",
+        "ar": "برمجيات · جودة · إمكانيات"
+      },
+      "published": true
+    },
+    {
+      "key": "hello_i_m",
+      "value": {
+        "en": "Hello, I’m",
+        "ar": "مرحبًا، أنا"
+      },
+      "published": true
+    },
+    {
+      "key": "ai_automation_developer",
+      "value": {
+        "en": "AI Automation Developer",
+        "ar": "مطوّرة أتمتة بالذكاء الاصطناعي"
+      },
+      "published": true
+    },
+    {
+      "key": "software_engineer",
+      "value": {
+        "en": "Software Engineer",
+        "ar": "مهندسة برمجيات"
+      },
+      "published": true
+    },
+    {
+      "key": "building_smart_solutions_one_idea_at_a_time",
+      "value": {
+        "en": "Building Smart Solutions, One Idea at a Time.",
+        "ar": "أبني حلولًا ذكية، فكرة بعد فكرة."
+      },
+      "published": true
+    },
+    {
+      "key": "i_m_a_software_engineering_and_qa_professional_passionate_about_software_qu",
+      "value": {
+        "en": "I’m a software engineering and QA professional passionate about software quality, thoughtful problem-solving, practical AI, and workflow automation. I combine analytical thinking with creative approaches to build organized, useful, and reliable digital solutions.",
+        "ar": "أنا مهندسة برمجيات ومتخصصة في ضمان الجودة، أهتم بتحليل المشكلات، وتحسين جودة البرمجيات، واستخدام الذكاء الاصطناعي والأتمتة لبناء حلول عملية ومنظمة."
+      },
+      "published": true
+    },
+    {
+      "key": "explore_my_work",
+      "value": {
+        "en": "Explore My Work",
+        "ar": "استكشف أعمالي"
+      },
+      "published": true
+    },
+    {
+      "key": "contact_me",
+      "value": {
+        "en": "Contact Me",
+        "ar": "تواصل معي"
+      },
+      "published": true
+    },
+    {
+      "key": "let_s_connect",
+      "value": {
+        "en": "Let’s connect",
+        "ar": "لنتواصل"
+      },
+      "published": true
+    },
+    {
+      "key": "baraa_s_uploaded_illustrated_portrait",
+      "value": {
+        "en": "Baraa’s uploaded illustrated portrait",
+        "ar": "الصورة المرسومة التي قدمتها براء"
+      },
+      "published": true
+    },
+    {
+      "key": "ideas_into_impact",
+      "value": {
+        "en": "Ideas into impact",
+        "ar": "من فكرة إلى أثر"
+      },
+      "published": true
+    },
+    {
+      "key": "quality_in_every_detail",
+      "value": {
+        "en": "Quality in every detail",
+        "ar": "الجودة في كل تفصيل"
+      },
+      "published": true
+    },
+    {
+      "key": "a_thoughtful_testing_first_mindset",
+      "value": {
+        "en": "A thoughtful, testing-first mindset",
+        "ar": "عقلية مدروسة تبدأ بالاختبار"
+      },
+      "published": true
+    },
+    {
+      "key": "a_little_more_about_me_below",
+      "value": {
+        "en": "A little more about me below",
+        "ar": "المزيد عني أدناه"
+      },
+      "published": true
+    },
+    {
+      "key": "engineering_with_purpose",
+      "value": {
+        "en": "ENGINEERING WITH PURPOSE",
+        "ar": "هندسة هادفة"
+      },
+      "published": true
+    },
+    {
+      "key": "quality_assurance",
+      "value": {
+        "en": "Quality Assurance",
+        "ar": "ضمان الجودة"
+      },
+      "published": true
+    },
+    {
+      "key": "reliable_one_test_at_a_time",
+      "value": {
+        "en": "Reliable, one test at a time",
+        "ar": "موثوقية، اختبارًا بعد اختبار"
+      },
+      "published": true
+    },
+    {
+      "key": "ai_automation",
+      "value": {
+        "en": "AI & Automation",
+        "ar": "الذكاء الاصطناعي والأتمتة"
+      },
+      "published": true
+    },
+    {
+      "key": "practical_ideas_smarter_workflows",
+      "value": {
+        "en": "Practical ideas. Smarter workflows.",
+        "ar": "أفكار عملية وسير عمل أذكى"
+      },
+      "published": true
+    },
+    {
+      "key": "analysis_documentation",
+      "value": {
+        "en": "Analysis & Documentation",
+        "ar": "التحليل والتوثيق"
+      },
+      "published": true
+    },
+    {
+      "key": "clarity_from_complexity",
+      "value": {
+        "en": "Clarity from complexity",
+        "ar": "وضوح من التعقيد"
+      },
+      "published": true
+    },
+    {
+      "key": "software_engineering",
+      "value": {
+        "en": "Software Engineering",
+        "ar": "هندسة البرمجيات"
+      },
+      "published": true
+    },
+    {
+      "key": "thoughtful_digital_foundations",
+      "value": {
+        "en": "Thoughtful digital foundations",
+        "ar": "أساسات رقمية مدروسة"
+      },
+      "published": true
+    },
+    {
+      "key": "a_closer_look_at_my_work",
+      "value": {
+        "en": "A CLOSER LOOK AT MY WORK",
+        "ar": "نظرة أقرب إلى أعمالي"
+      },
+      "published": true
+    },
+    {
+      "key": "selected_projects",
+      "value": {
+        "en": "Selected projects",
+        "ar": "مشاريع مختارة"
+      },
+      "published": true
+    },
+    {
+      "key": "real_projects_organized_thinking_a_commitment_to_doing_things_well",
+      "value": {
+        "en": "Real projects. Organized thinking. A commitment to doing things well.",
+        "ar": "مشاريع حقيقية وتفكير منظم والتزام بإتقان العمل."
+      },
+      "published": true
+    },
+    {
+      "key": "view_all_projects",
+      "value": {
+        "en": "View All Projects",
+        "ar": "عرض جميع المشاريع"
+      },
+      "published": true
+    },
+    {
+      "key": "name_first",
+      "value": {
+        "en": "Baraa Mahmoud",
+        "ar": "براء محمود"
+      },
+      "published": true
+    },
+    {
+      "key": "name_last",
+      "value": {
+        "en": "Abu Watfa",
+        "ar": "أبو وطفة"
+      },
+      "published": true
+    }
+  ],
+  "metaTitle": {
+    "en": "Baraa Mahmoud Abu Watfa — AI Automation Developer & Software Engineer",
+    "ar": "Baraa Mahmoud Abu Watfa — AI Automation Developer & Software Engineer"
+  },
+  "metaDescription": {
+    "en": "Explore Baraa’s software engineering, quality assurance, AI-assisted creative work, and workflow automation portfolio.",
+    "ar": "Explore Baraa’s software engineering, quality assurance, AI-assisted creative work, and workflow automation portfolio."
+  }
+}

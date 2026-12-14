@@ -10,8 +10,8 @@ export const getAdminStatus = createServerFn({ method: "GET" })
       _role: "admin",
     });
     if (!isAdmin) return { isAdmin: false as const, counts: {} as Record<string, number> };
-    const { data } = await context.supabase.from("content_items").select("kind");
-    const counts: Record<string, number> = {};
-    for (const row of data ?? []) counts[row.kind] = (counts[row.kind] ?? 0) + 1;
+    const kinds=['project','experience','skill_group','service','category','identity','home','about','featured_skill'];
+    const counts:Record<string,number>={};
+    await Promise.all(kinds.map(async kind=>{const result=await context.supabase.from('content_items').select('id',{count:'exact',head:true}).eq('kind',kind);if(result.error)throw new Error('Content totals unavailable');counts[kind]=result.count??0}));
     return { isAdmin: true as const, counts };
   });

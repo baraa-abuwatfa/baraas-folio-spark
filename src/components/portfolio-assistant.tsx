@@ -1,3 +1,4 @@
+import {visibleLinks,linkUrl} from "@/lib/profile-links";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, Check, ChevronLeft, Mail, MessageCircle, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -26,7 +27,7 @@ export function PortfolioAssistant() {
   const { identity, services } = useContent();
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<View>("welcome");
-  const [selected, setSelected] = useState(0);
+  const [selected, setSelected] = useState("");
   const [form, setForm] = useState(initial);
   const [errors, setErrors] = useState<string[]>([]);
   const [failure, setFailure] = useState("");
@@ -58,8 +59,8 @@ export function PortfolioAssistant() {
     else launcher.current?.focus();
   }, [open]);
   const close = () => setOpen(false);
-  const startInquiry = (service?: number) => {
-    if (service !== undefined) setForm((prev) => ({ ...prev, service: String(service) }));
+  const startInquiry = (service?: string) => {
+    if (service !== undefined) setForm((prev) => ({ ...prev, service: service }));
     setView("form");
     setErrors([]);
     setFailure("");
@@ -79,7 +80,7 @@ export function PortfolioAssistant() {
     if (!submissionId.current) submissionId.current = crypto.randomUUID();
     const parsed = inquirySchema.safeParse({
       ...form,
-      service: form.service === "" ? -1 : Number(form.service),
+      service: form.service === "" ? -1 : form.service,
       submissionId: submissionId.current,
       confirmed: true,
     });
@@ -87,6 +88,7 @@ export function PortfolioAssistant() {
       setErrors([...new Set(parsed.error.issues.map((issue) => String(issue.path[0])))]);
       return;
     }
+    if (!services.some(service=>service.id===form.service)) {setErrors(["service"]);return;}
     setErrors([]);
     setFailure("");
     setView("review");
@@ -106,7 +108,7 @@ export function PortfolioAssistant() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
-          service: Number(form.service),
+          service: form.service,
           submissionId: submissionId.current,
           confirmed: true,
         }),
@@ -273,7 +275,7 @@ export function PortfolioAssistant() {
                   <div key={index}>
                     <p className="chat-service-title">{turn.q}</p>
                     <p className="assistant-text" style={{ whiteSpace: "pre-line" }}>
-                      {t(turn.topic === null ? cvMissing : cvTopics[turn.topic]!.answer)}
+                      {t(turn.topic === null ? cvMissing : cvTopics[turn.topic]?.answer ?? cvMissing)}
                     </p>
                   </div>
                 ))}
@@ -335,7 +337,7 @@ export function PortfolioAssistant() {
                       key={index}
                       variant="outline"
                       onClick={() => {
-                        setSelected(index);
+                        setSelected(service.id??"");
                         setView("service");
                       }}
                     >
@@ -349,11 +351,11 @@ export function PortfolioAssistant() {
             {view === "service" && (
               <>
                 <h3 className="chat-service-title">
-                  {t(services[selected]?.name ?? bi("Other Inquiry", "استفسار آخر"))}
+                  {t(services.find(service=>service.id===selected)?.name ?? bi("Other Inquiry", "استفسار آخر"))}
                 </h3>
                 <p className="chat-service-description">
                   {t(
-                    services[selected]?.description ??
+                    services.find(service=>service.id===selected)?.description ??
                       bi("Tell Baraa about your request.", "أخبر براء عن طلبك."),
                   )}
                 </p>
@@ -383,24 +385,7 @@ export function PortfolioAssistant() {
                   )}
                 </p>
                 <div className="chat-options">
-                  <Button asChild variant="outline">
-                    <a href={`mailto:${identity.email}`}>
-                      {identity.email}
-                      <Mail />
-                    </a>
-                  </Button>
-                  <Button asChild variant="outline">
-                    <a href={identity.linkedin} target="_blank" rel="noopener noreferrer">
-                      LinkedIn — Baraa Abu Watfa
-                      <ArrowRight />
-                    </a>
-                  </Button>
-                  <Button asChild variant="outline">
-                    <a href={identity.github} target="_blank" rel="noopener noreferrer">
-                      GitHub — Baraa-abuwatfa
-                      <ArrowRight />
-                    </a>
-                  </Button>
+                  {visibleLinks(identity).map(link=><Button asChild variant="outline" key={link.id}><a href={linkUrl(link)} target={link.type==='email'?undefined:'_blank'} rel={link.type==='email'?undefined:'noopener noreferrer'}>{t(link.label)}{link.type==='email'?` — ${link.value}`:''}<ArrowRight/></a></Button>)}
                 </div>
               </>
             )}
@@ -428,7 +413,7 @@ export function PortfolioAssistant() {
                   >
                     <option value="">{t(bi("Choose a service", "اختر خدمة"))}</option>
                     {services.map((service, index) => (
-                      <option value={index} key={index}>
+                      <option value={service.id} key={service.id??index}>
                         {t(service.name)}
                       </option>
                     ))}
@@ -535,7 +520,7 @@ export function PortfolioAssistant() {
                       <dd>
                         {field === "service"
                           ? t(
-                              services[Number(form.service)]?.name ??
+                              services.find(service=>service.id===form.service)?.name ??
                                 bi("Other Inquiry", "استفسار آخر"),
                             )
                           : form[field] || t(bi("Not specified", "غير محدد"))}

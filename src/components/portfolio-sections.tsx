@@ -1,3 +1,5 @@
+import {visibleLinks,linkUrl} from "@/lib/profile-links";
+import {usePageText,mediaUrl} from "@/lib/page-content";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -14,90 +16,56 @@ import {
   Mail,
   ShieldCheck,
   Target,
+  Link as LinkIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { bi, cvFile } from "@/lib/portfolio-data";
 import { useContent } from "@/lib/content-query";
 import { useLanguage } from "./portfolio-language";
 export function AboutSection({ standalone = false }: { standalone?: boolean }) {
+  const { page, copy } = usePageText("about");
+  const {identity} = useContent();
   const { t } = useLanguage();
+  if (!page) return null;
   return (
     <section className={`section ${standalone ? "reveal" : "scroll-reveal"}`}>
       <div className="container about-grid">
         <div className="about-heading">
-          <span className="section-kicker">{t(bi("A LITTLE ABOUT ME", "نبذة عني"))}</span>
+          <span className="section-kicker">{t(copy("a_little_about_me"))}</span>
           {standalone ? (
             <h1 className="page-title">
-              {t(bi("Thoughtful by nature. Curious by choice.", "مدروسة بطبعي. فضولية باختياري."))}
+              {t(copy("thoughtful_by_nature_curious_by_choice"))}
             </h1>
           ) : (
             <h2>
-              {t(bi("Thoughtful by nature. Curious by choice.", "مدروسة بطبعي. فضولية باختياري."))}
+              {t(copy("thoughtful_by_nature_curious_by_choice"))}
             </h2>
           )}
           <p>
             {t(
-              bi(
-                "I care about how things work—and how they can work better.",
-                "أهتم بكيفية عمل الأشياء، وكيف يمكن أن تعمل بشكل أفضل.",
-              ),
+              copy("i_care_about_how_things_work_and_how_they_can_work_better"),
             )}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <Button asChild variant="outline">
-              <a href={cvFile} download="Baraa_AbuWatfa_CV.pdf">
+              <a href={identity.cvAssetId ? mediaUrl(identity.cvAssetId) : cvFile} download="Baraa_AbuWatfa_CV.pdf">
                 <Download size={16} />
-                {t(bi("Download CV", "تحميل السيرة الذاتية"))}
+                {t(copy("download_cv"))}
               </a>
             </Button>
           {!standalone && (
             <Link to="/about" className="text-link">
-              {t(bi("More About Me", "المزيد عني"))}
+              {t(copy("more_about_me"))}
               <ArrowUpRight className="rtl-arrow" size={16} />
             </Link>
           )}
           </div>
         </div>
         <div className="about-body">
-          <p>
-            {t(
-              bi(
-                "I’m Baraa Mahmoud Abu Watfa, a software engineering and quality assurance professional interested in making digital experiences more useful, organized, and reliable. My work brings together analytical thinking, careful testing, and practical problem-solving.",
-                "أنا براء محمود أبو وطفة، مهندسة برمجيات ومتخصصة في ضمان الجودة. أهتم بجعل التجارب الرقمية أكثر فائدة وتنظيمًا وموثوقية. يجمع عملي بين التفكير التحليلي والاختبار الدقيق وحل المشكلات عمليًا.",
-              ),
-            )}
-          </p>
-          <p>
-            {t(
-              bi(
-                "My QA and system-analysis work at Devun in Gaza involved testing web and mobile applications, documenting system processes, preparing reports, tracking issues, monitoring workflows, and coordinating with teams. QA training at Gaza Sky Geeks strengthened my work with test cases, results, and issue follow-up.",
-                "شمل عملي في ضمان الجودة وتحليل الأنظمة لدى Devun في غزة اختبار تطبيقات الويب والهاتف وتوثيق عمليات الأنظمة وإعداد التقارير وتتبع المشكلات ومراقبة سير العمل والتنسيق مع الفرق. عزز تدريبي في Gaza Sky Geeks عملي مع حالات الاختبار والنتائج ومتابعة المشكلات.",
-              ),
-            )}
-          </p>
-          <p>
-            {t(
-              bi(
-                "I also explore practical AI, prompt engineering, and workflow automation. Front-end training at Gaza Municipality introduced me to web-based projects. Continuous learning and thoughtful process improvement guide the way I work.",
-                "أستكشف أيضًا الذكاء الاصطناعي العملي وهندسة الأوامر وأتمتة سير العمل. أتاح لي تدريب الواجهات الأمامية في بلدية غزة المشاركة في مشاريع الويب. يوجّه التعلم المستمر وتحسين العمليات المدروس طريقة عملي.",
-              ),
-            )}
-          </p>
+          {page.fields.filter(f=>f.key.startsWith('i_m_baraa_')||f.key.startsWith('my_qa_and_system_')||f.key.startsWith('i_also_explore_')).filter(f=>f.published).map(f=><p key={f.key}>{t(f.value)}</p>)}
           <div className="about-principles">
-            {[
-              [ShieldCheck, bi("Quality comes first", "الجودة أولًا")],
-              [Target, bi("Clarity in every detail", "وضوح في كل تفصيل")],
-              [BrainCircuit, bi("Curiosity drives progress", "الفضول يدفع التقدم")],
-              [GitBranch, bi("Better processes, better outcomes", "عمليات أفضل، نتائج أفضل")],
-            ].map(([Icon, text], index) => {
-              const I = Icon as typeof ShieldCheck;
-              return (
-                <div key={index} className="principle">
-                  <I />
-                  {t(text as ReturnType<typeof bi>)}
-                </div>
-              );
-            })}
+            {page.fields.filter(f=>['quality_comes_first','clarity_in_every_detail','curiosity_drives_progress','better_processes_better_outcomes'].includes(f.key)&&f.published).map(f=>{const Icon=({quality_comes_first:ShieldCheck,clarity_in_every_detail:Target,curiosity_drives_progress:BrainCircuit,better_processes_better_outcomes:GitBranch} as Record<string,typeof ShieldCheck>)[f.key]??ShieldCheck;return <div key={f.key} className="principle"><Icon/>{t(f.value)}</div>})}
+
           </div>
         </div>
       </div>
@@ -107,7 +75,7 @@ export function AboutSection({ standalone = false }: { standalone?: boolean }) {
 const icons = [ShieldCheck, BrainCircuit, FileText, Code2];
 export function SkillsSection({ standalone = false }: { standalone?: boolean }) {
   const { t } = useLanguage();
-  const { skillGroups } = useContent();
+  const { skillGroups, featuredSkills } = useContent();
   return (
     <section className={`section alternate ${standalone ? "reveal" : "scroll-reveal"}`}>
       <div className="container">
@@ -179,36 +147,7 @@ export function SkillsSection({ standalone = false }: { standalone?: boolean }) 
             );
           })}
         </div>
-        <div className="featured-skills">
-          <div className="featured-skill">
-            <h3>
-              <CheckCheck size={18} />
-              {t(bi("Test Case Design", "تصميم حالات الاختبار"))}
-            </h3>
-            <p>
-              {t(
-                bi(
-                  "Designing clear, structured, and reusable test cases to validate application behavior and organize test execution.",
-                  "تصميم حالات اختبار واضحة ومنظمة وقابلة لإعادة الاستخدام للتحقق من سلوك التطبيق وتنظيم تنفيذ الاختبارات.",
-                ),
-              )}
-            </p>
-          </div>
-          <div className="featured-skill">
-            <h3>
-              <FileText size={18} />
-              {t(bi("Bug Reporting", "تقارير الأخطاء"))}
-            </h3>
-            <p>
-              {t(
-                bi(
-                  "Documenting software issues with clear steps to reproduce, expected and actual results, supporting evidence when available, and issue status.",
-                  "توثيق مشكلات البرمجيات بخطوات واضحة لإعادة إنتاجها والنتائج المتوقعة والفعلية والأدلة عند توفرها وحالة المشكلة.",
-                ),
-              )}
-            </p>
-          </div>
-        </div>
+        <div className="featured-skills">{featuredSkills?.map((skill,index)=><div className="featured-skill" key={index}><h3>{index===0?<CheckCheck size={18}/>:<FileText size={18}/>} {t(skill.title)}</h3><p>{t(skill.description)}</p></div>)}</div>
       </div>
     </section>
   );
@@ -253,26 +192,7 @@ export function ContactPage() {
           </Button>
         </div>
         <div className="contact-links">
-          {[
-            {
-              icon: Mail,
-              name: bi("Email", "البريد الإلكتروني"),
-              value: identity.email,
-              url: `mailto:${identity.email}`,
-            },
-            {
-              icon: Linkedin,
-              name: bi("LinkedIn", "LinkedIn"),
-              value: "Baraa Abu Watfa",
-              url: identity.linkedin,
-            },
-            {
-              icon: Github,
-              name: bi("GitHub", "GitHub"),
-              value: "Baraa-abuwatfa",
-              url: identity.github,
-            },
-          ].map((item) => (
+          {visibleLinks(identity).map(link=>({icon:link.type==='email'?Mail:link.type==='github'?Github:link.type==='linkedin'?Linkedin:LinkIcon,name:link.label,value:link.type==='email'?link.value:link.label.en.replace(/^(GitHub|LinkedIn) — /,''),url:linkUrl(link)})).map((item) => (
             <a
               className="contact-row"
               key={item.value}
@@ -295,7 +215,7 @@ export function ContactPage() {
 }
 export function ExperienceSection() {
   const { t } = useLanguage();
-  const { experience } = useContent();
+  const { experience, identity } = useContent();
   return (
     <section className="section reveal">
       <div className="container">
@@ -316,7 +236,7 @@ export function ExperienceSection() {
             </p>
           </div>
           <Button asChild variant="outline">
-            <a href={cvFile} download="Baraa_AbuWatfa_CV.pdf">
+            <a href={identity.cvAssetId ? mediaUrl(identity.cvAssetId) : cvFile} download="Baraa_AbuWatfa_CV.pdf">
               <Download size={16} />
               {t(bi("Download CV", "تحميل السيرة الذاتية"))}
             </a>
@@ -332,7 +252,7 @@ export function ExperienceSection() {
                     : t(bi("Training", "تدريب"))}
                 </span>
                 <span className="category-tag" dir="ltr">
-                  {entry.period}
+                  {typeof entry.period === "string" ? entry.period : t(entry.period)}
                 </span>
               </div>
               <h2 className="text-xl font-bold text-foreground">{t(entry.title)}</h2>

@@ -1,6 +1,6 @@
 import { z } from "zod";
 export const inquirySchema = z.object({
-  service: z.coerce.number().int().min(0).max(6),
+  service: z.union([z.string().uuid(), z.coerce.number().int().min(0).max(6)]),
   title: z.string().trim().min(3).max(160),
   description: z.string().trim().min(10).max(4000),
   timeline: z.string().trim().max(150),

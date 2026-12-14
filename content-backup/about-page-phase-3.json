@@ -1,0 +1,108 @@
+{
+  "fields": [
+    {
+      "key": "a_little_about_me",
+      "value": {
+        "en": "A LITTLE ABOUT ME",
+        "ar": "نبذة عني"
+      },
+      "published": true
+    },
+    {
+      "key": "thoughtful_by_nature_curious_by_choice",
+      "value": {
+        "en": "Thoughtful by nature. Curious by choice.",
+        "ar": "مدروسة بطبعي. فضولية باختياري."
+      },
+      "published": true
+    },
+    {
+      "key": "i_care_about_how_things_work_and_how_they_can_work_better",
+      "value": {
+        "en": "I care about how things work—and how they can work better.",
+        "ar": "أهتم بكيفية عمل الأشياء، وكيف يمكن أن تعمل بشكل أفضل."
+      },
+      "published": true
+    },
+    {
+      "key": "download_cv",
+      "value": {
+        "en": "Download CV",
+        "ar": "تحميل السيرة الذاتية"
+      },
+      "published": true
+    },
+    {
+      "key": "more_about_me",
+      "value": {
+        "en": "More About Me",
+        "ar": "المزيد عني"
+      },
+      "published": true
+    },
+    {
+      "key": "i_m_baraa_mahmoud_abu_watfa_a_software_engineering_and_quality_assurance_pr",
+      "value": {
+        "en": "I’m Baraa Mahmoud Abu Watfa, a software engineering and quality assurance professional interested in making digital experiences more useful, organized, and reliable. My work brings together analytical thinking, careful testing, and practical problem-solving.",
+        "ar": "أنا براء محمود أبو وطفة، مهندسة برمجيات ومتخصصة في ضمان الجودة. أهتم بجعل التجارب الرقمية أكثر فائدة وتنظيمًا وموثوقية. يجمع عملي بين التفكير التحليلي والاختبار الدقيق وحل المشكلات عمليًا."
+      },
+      "published": true
+    },
+    {
+      "key": "my_qa_and_system_analysis_work_at_devun_in_gaza_involved_testing_web_and_mo",
+      "value": {
+        "en": "My QA and system-analysis work at Devun in Gaza involved testing web and mobile applications, documenting system processes, preparing reports, tracking issues, monitoring workflows, and coordinating with teams. QA training at Gaza Sky Geeks strengthened my work with test cases, results, and issue follow-up.",
+        "ar": "شمل عملي في ضمان الجودة وتحليل الأنظمة لدى Devun في غزة اختبار تطبيقات الويب والهاتف وتوثيق عمليات الأنظمة وإعداد التقارير وتتبع المشكلات ومراقبة سير العمل والتنسيق مع الفرق. عزز تدريبي في Gaza Sky Geeks عملي مع حالات الاختبار والنتائج ومتابعة المشكلات."
+      },
+      "published": true
+    },
+    {
+      "key": "i_also_explore_practical_ai_prompt_engineering_and_workflow_automation_fron",
+      "value": {
+        "en": "I also explore practical AI, prompt engineering, and workflow automation. Front-end training at Gaza Municipality introduced me to web-based projects. Continuous learning and thoughtful process improvement guide the way I work.",
+        "ar": "أستكشف أيضًا الذكاء الاصطناعي العملي وهندسة الأوامر وأتمتة سير العمل. أتاح لي تدريب الواجهات الأمامية في بلدية غزة المشاركة في مشاريع الويب. يوجّه التعلم المستمر وتحسين العمليات المدروس طريقة عملي."
+      },
+      "published": true
+    },
+    {
+      "key": "quality_comes_first",
+      "value": {
+        "en": "Quality comes first",
+        "ar": "الجودة أولًا"
+      },
+      "published": true
+    },
+    {
+      "key": "clarity_in_every_detail",
+      "value": {
+        "en": "Clarity in every detail",
+        "ar": "وضوح في كل تفصيل"
+      },
+      "published": true
+    },
+    {
+      "key": "curiosity_drives_progress",
+      "value": {
+        "en": "Curiosity drives progress",
+        "ar": "الفضول يدفع التقدم"
+      },
+      "published": true
+    },
+    {
+      "key": "better_processes_better_outcomes",
+      "value": {
+        "en": "Better processes, better outcomes",
+        "ar": "عمليات أفضل، نتائج أفضل"
+      },
+      "published": true
+    }
+  ],
+  "metaTitle": {
+    "en": "About Baraa",
+    "ar": "About Baraa"
+  },
+  "metaDescription": {
+    "en": "Meet Baraa Mahmoud Abu Watfa, a quality assurance and software engineering professional with interests in practical AI and organized workflows.",
+    "ar": "Meet Baraa Mahmoud Abu Watfa, a quality assurance and software engineering professional with interests in practical AI and organized workflows."
+  }
+}

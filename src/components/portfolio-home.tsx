@@ -1,3 +1,4 @@
+import {usePageText,mediaUrl} from "@/lib/page-content";
 import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import {
@@ -17,6 +18,7 @@ import { AboutSection, SkillsSection } from "./portfolio-sections";
 import { ProjectGrid } from "./portfolio-projects";
 import { ContactBand, SocialLinks } from "./portfolio-layout";
 export function PortfolioHome() {
+  const { page, copy } = usePageText("home");
   const { t, language } = useLanguage();
   const portraitRef = useRef<HTMLImageElement>(null);
   const heroRef = useRef<HTMLElement>(null);
@@ -53,60 +55,44 @@ export function PortfolioHome() {
       cancelAnimationFrame(frame);
     };
   }, []);
+  if (!page) return null;
   return (
     <>
       <section className="hero" ref={heroRef}>
         <div className="container hero-inner">
           <div className="hero-copy reveal">
             <span className="eyebrow">
-              {t(bi("SOFTWARE · QUALITY · POSSIBILITY", "برمجيات · جودة · إمكانيات"))}
+              {t(copy("software_quality_possibility"))}
             </span>
-            <p className="hero-greeting">{t(bi("Hello, I’m", "مرحبًا، أنا"))}</p>
+            <p className="hero-greeting">{t(copy("hello_i_m"))}</p>
             <h1>
-              {language === "en" ? (
-                <>
-                  <span className="hero-name">Baraa Mahmoud</span>
-                  <span className="hero-name name-accent">
-                    Abu Watfa<span>.</span>
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span className="hero-name">براء محمود</span>
-                  <span className="hero-name name-accent">أبو وطفة.</span>
-                </>
-              )}
+              <span className="hero-name">{t(copy("name_first"))}</span>
+              <span className="hero-name name-accent">{t(copy("name_last"))}<span>.</span></span>
             </h1>
             <div className="professional-title">
-              <span>{t(bi("AI Automation Developer", "مطوّرة أتمتة بالذكاء الاصطناعي"))}</span>
-              <span>{t(bi("Software Engineer", "مهندسة برمجيات"))}</span>
+              <span>{t(copy("ai_automation_developer"))}</span>
+              <span>{t(copy("software_engineer"))}</span>
             </div>
             <h2 className="hero-headline">
               {t(
-                bi(
-                  "Building Smart Solutions, One Idea at a Time.",
-                  "أبني حلولًا ذكية، فكرة بعد فكرة.",
-                ),
+                copy("building_smart_solutions_one_idea_at_a_time"),
               )}
             </h2>
             <p className="hero-description">
               {t(
-                bi(
-                  "I’m a software engineering and QA professional passionate about software quality, thoughtful problem-solving, practical AI, and workflow automation. I combine analytical thinking with creative approaches to build organized, useful, and reliable digital solutions.",
-                  "أنا مهندسة برمجيات ومتخصصة في ضمان الجودة، أهتم بتحليل المشكلات، وتحسين جودة البرمجيات، واستخدام الذكاء الاصطناعي والأتمتة لبناء حلول عملية ومنظمة.",
-                ),
+                copy("i_m_a_software_engineering_and_qa_professional_passionate_about_software_qu"),
               )}
             </p>
             <div className="hero-buttons">
               <Button asChild size="lg">
                 <Link to="/projects">
-                  {t(bi("Explore My Work", "استكشف أعمالي"))}
+                  {t(copy("explore_my_work"))}
                   <ArrowUpRight className="rtl-arrow" />
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg">
                 <Link to="/contact">
-                  {t(bi("Contact Me", "تواصل معي"))}
+                  {t(copy("contact_me"))}
                   <ArrowRight className="rtl-arrow" />
                 </Link>
               </Button>
@@ -114,7 +100,7 @@ export function PortfolioHome() {
             <div className="hero-socials">
               <SocialLinks />
               <span className="social-line" />
-              <small>{t(bi("Let’s connect", "لنتواصل"))}</small>
+              <small>{t(copy("let_s_connect"))}</small>
             </div>
           </div>
           <div className="portrait-scene">
@@ -122,9 +108,9 @@ export function PortfolioHome() {
             <img
               ref={portraitRef}
               className="portrait-image"
-              src={portrait.url}
+              src={page.assetId ? mediaUrl(page.assetId) : portrait.url}
               alt={t(
-                bi("Baraa’s uploaded illustrated portrait", "الصورة المرسومة التي قدمتها براء"),
+                copy("baraa_s_uploaded_illustrated_portrait"),
               )}
               width={550}
               height={900}
@@ -132,14 +118,14 @@ export function PortfolioHome() {
             />
             <div className="portrait-label">
               <span className="dot" />
-              {t(bi("Ideas into impact", "من فكرة إلى أثر"))}
+              {t(copy("ideas_into_impact"))}
             </div>
             <div className="portrait-badge">
               <ShieldCheck size={27} />
               <div>
-                <strong>{t(bi("Quality in every detail", "الجودة في كل تفصيل"))}</strong>
+                <strong>{t(copy("quality_in_every_detail"))}</strong>
                 <small>
-                  {t(bi("A thoughtful, testing-first mindset", "عقلية مدروسة تبدأ بالاختبار"))}
+                  {t(copy("a_thoughtful_testing_first_mindset"))}
                 </small>
               </div>
             </div>
@@ -148,9 +134,9 @@ export function PortfolioHome() {
         <div className="container hero-bottom">
           <span>
             <ArrowDown size={13} />
-            {t(bi("A little more about me below", "المزيد عني أدناه"))}
+            {t(copy("a_little_more_about_me_below"))}
           </span>
-          <span>{t(bi("ENGINEERING WITH PURPOSE", "هندسة هادفة"))}</span>
+          <span>{t(copy("engineering_with_purpose"))}</span>
         </div>
       </section>
       <section className="focus-band">
@@ -158,25 +144,25 @@ export function PortfolioHome() {
           {[
             {
               icon: ShieldCheck,
-              title: bi("Quality Assurance", "ضمان الجودة"),
-              sub: bi("Reliable, one test at a time", "موثوقية، اختبارًا بعد اختبار"),
+              title: copy("quality_assurance"),
+              sub: copy("reliable_one_test_at_a_time"),
             },
             {
               icon: BrainCircuit,
-              title: bi("AI & Automation", "الذكاء الاصطناعي والأتمتة"),
-              sub: bi("Practical ideas. Smarter workflows.", "أفكار عملية وسير عمل أذكى"),
+              title: copy("ai_automation"),
+              sub: copy("practical_ideas_smarter_workflows"),
             },
             {
               icon: FileText,
-              title: bi("Analysis & Documentation", "التحليل والتوثيق"),
-              sub: bi("Clarity from complexity", "وضوح من التعقيد"),
+              title: copy("analysis_documentation"),
+              sub: copy("clarity_from_complexity"),
             },
             {
               icon: Code2,
-              title: bi("Software Engineering", "هندسة البرمجيات"),
-              sub: bi("Thoughtful digital foundations", "أساسات رقمية مدروسة"),
+              title: copy("software_engineering"),
+              sub: copy("thoughtful_digital_foundations"),
             },
-          ].map((item) => (
+          ].filter(item=>item.title.en).sort((a,b)=>page.fields.findIndex(f=>f.value.en===a.title.en)-page.fields.findIndex(f=>f.value.en===b.title.en)).map((item) => (
             <div className="focus-item" key={item.title.en}>
               <item.icon />
               <div>
@@ -194,23 +180,20 @@ export function PortfolioHome() {
           <div className="section-heading">
             <div>
               <span className="section-kicker">
-                {t(bi("A CLOSER LOOK AT MY WORK", "نظرة أقرب إلى أعمالي"))}
+                {t(copy("a_closer_look_at_my_work"))}
               </span>
               <h2>
-                {t(bi("Selected projects", "مشاريع مختارة"))}
+                {t(copy("selected_projects"))}
                 <span className="text-primary">.</span>
               </h2>
               <p>
                 {t(
-                  bi(
-                    "Real projects. Organized thinking. A commitment to doing things well.",
-                    "مشاريع حقيقية وتفكير منظم والتزام بإتقان العمل.",
-                  ),
+                  copy("real_projects_organized_thinking_a_commitment_to_doing_things_well"),
                 )}
               </p>
             </div>
             <Link to="/projects" className="text-link">
-              {t(bi("View All Projects", "عرض جميع المشاريع"))}
+              {t(copy("view_all_projects"))}
               <ArrowUpRight className="rtl-arrow" size={16} />
             </Link>
           </div>

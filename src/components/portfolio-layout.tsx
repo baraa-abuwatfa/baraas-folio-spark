@@ -1,6 +1,7 @@
+import {visibleLinks,linkUrl} from "@/lib/profile-links";
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowUpRight, Github, Linkedin, Mail, Menu, X, Globe } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Mail, Menu, X, Globe, Link as LinkIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { bi } from "@/lib/portfolio-data";
 import { useContent } from "@/lib/content-query";
@@ -9,35 +10,8 @@ import { PortfolioAssistant } from "./portfolio-assistant";
 export function SocialLinks() {
   const { t } = useLanguage();
   const { identity } = useContent();
-  return (
-    <>
-      <a
-        className="social-link"
-        href={identity.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={t(bi("Baraa on GitHub", "براء على GitHub"))}
-      >
-        <Github size={17} />
-      </a>
-      <a
-        className="social-link"
-        href={identity.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={t(bi("Baraa on LinkedIn", "براء على LinkedIn"))}
-      >
-        <Linkedin size={17} />
-      </a>
-      <a
-        className="social-link"
-        href={`mailto:${identity.email}`}
-        aria-label={t(bi("Email Baraa", "راسل براء"))}
-      >
-        <Mail size={18} />
-      </a>
-    </>
-  );
+  return <>{visibleLinks(identity).map(link=>{const Icon=link.type==='github'?Github:link.type==='linkedin'?Linkedin:link.type==='email'?Mail:LinkIcon;return <a key={link.id} className="social-link" href={linkUrl(link)} target={link.type==='email'?undefined:'_blank'} rel={link.type==='email'?undefined:'noopener noreferrer'} aria-label={t(link.label)}><Icon size={17}/></a>})}</>;
+
 }
 const navItems = [
   { to: "/" as const, label: bi("Home", "الرئيسية") },

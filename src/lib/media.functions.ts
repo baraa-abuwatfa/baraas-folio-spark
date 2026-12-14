@@ -7,7 +7,7 @@ export const listMedia=createServerFn({method:'GET'}).middleware([requireSupabas
  await admin(context.supabase,context.userId);
  const {data,error}=await context.supabase.from('media_assets').select('*, content_media(content_id, content_items(kind,slug))').order('created_at',{ascending:false}).limit(200);
  if(error)throw new Error('Files could not be loaded');
- return Promise.all((data??[]).map(async item=>{const result=await context.supabase.storage.from('portfolio-media').createSignedUrl(item.storage_path,120);return {...item,preview:result.data?.signedUrl??''}}));
+ return Promise.all((data??[]).map(async item=>{const result=await context.supabase.storage.from('portfolio-media').createSignedUrl(item.storage_path,120);return {...item,preview:result.data?.signedUrl.replace(process.env['SUPABASE_URL']??'',import.meta.env['VITE_SUPABASE_URL'])??''}}));
 });
 export const uploadMedia=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:FormData)=>{if(!(v instanceof FormData))throw new Error('Choose a file');return v}).handler(async({data,context})=>{
  await admin(context.supabase,context.userId);

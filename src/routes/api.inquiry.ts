@@ -21,6 +21,11 @@ export const Route = createFileRoute("/api/inquiry")({
         const parsed = inquirySchema.safeParse(input);
         if (!parsed.success)
           return Response.json({ sent: false, code: "invalid_input" }, { status: 400 });
+        if(typeof parsed.data.service === 'string') {
+          const {publicClient}=await import('@/lib/public-client.server');
+          const {data:service,error}=await publicClient().from('content_items').select('id').eq('id',parsed.data.service).eq('kind','service').eq('published',true).maybeSingle();
+          if(error||!service)return Response.json({sent:false,code:'invalid_input'},{status:400});
+        }
         // No sender domain is configured. Do not discard the inquiry or fake delivery.
         // Once the owned domain is configured, scaffold the managed email templates and
         // call its sendTemplateEmail here with a fixed recipient, fixed template, and

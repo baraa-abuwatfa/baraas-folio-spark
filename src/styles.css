@@ -1857,3 +1857,5 @@
 @media(max-width:1024px) { .cms-section-grid,.cms-media-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .cms-main { padding:24px; } .cms-body { grid-template-columns:200px minmax(0,1fr); } }
 @media(max-width:767px) { .cms-menu { display:inline-flex; } .cms-header { padding:14px; } .cms-body { display:block; } .cms-sidebar { display:none; min-height:auto; border-bottom:1px solid var(--border); } .cms-sidebar.is-open { display:block; } .cms-main { padding:22px 14px; } .cms-bilingual { grid-template-columns:minmax(0,1fr); } .cms-summary>div { padding:16px 6px; } .cms-summary span { font-size:11px; } .cms-modal { padding:16px; } .cms-modal-backdrop { padding:8px; } .cms-array { padding-inline-start:10px; } .cms-heading h1 { font-size:24px; } }
 @media(max-width:420px) { .cms-section-grid,.cms-media-grid { grid-template-columns:minmax(0,1fr); } .cms-header .brand { font-size:23px; } .cms-header .cms-brand-sub { display:none; } .cms-header .cms-toolbar { gap:2px; } .cms-list-row { padding:12px; } }
+
+.project-uploaded-image { width:100%; height:100%; object-fit:contain; }
