@@ -50,6 +50,13 @@
       "when": 1797233867398,
       "tag": "0006_cms_profile_and_featured_skills",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797373897215,
+      "tag": "0007_cms_policy_performance",
+      "breakpoints": true
     }
   ]
 }
