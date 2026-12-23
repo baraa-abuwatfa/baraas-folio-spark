@@ -1,6 +1,6 @@
 import {mediaUrl} from "@/lib/page-content";
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -9,6 +9,7 @@ import {
   GitBranch,
   Image,
   Scale,
+  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { bi, type Project } from "@/lib/portfolio-data";
@@ -153,6 +154,68 @@ const gallery = [
   bi("Advertising & Promotional Campaigns", "حملات إعلانية وترويجية"),
   bi("Creative Experiments", "تجارب إبداعية"),
 ];
+
+function ProjectGallery({ project }: { project: Project }) {
+  const { t } = useLanguage();
+  const images = (project.gallery ?? []).filter((item) => item?.assetId);
+  const [open, setOpen] = useState<number | null>(null);
+  useEffect(() => {
+    if (open === null) return;
+    const listener = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(null);
+      if (e.key === "ArrowRight") setOpen((v) => (v === null ? v : (v + 1) % images.length));
+      if (e.key === "ArrowLeft") setOpen((v) => (v === null ? v : (v - 1 + images.length) % images.length));
+    };
+    window.addEventListener("keydown", listener);
+    return () => window.removeEventListener("keydown", listener);
+  }, [open, images.length]);
+  if (!images.length) return null;
+  const altFor = (item: (typeof images)[number], index: number) =>
+    item.alt && (item.alt.en || item.alt.ar)
+      ? t(item.alt)
+      : `${t(project.title)} — ${t(bi("screenshot", "لقطة شاشة"))} ${index + 1}`;
+  const current = open === null ? undefined : images[open];
+  return (
+    <section className="detail-section project-gallery-section">
+      <h2>{t(bi("Project Screenshots", "لقطات من المشروع"))}</h2>
+      <div className="project-gallery">
+        {images.map((item, index) => (
+          <button
+            key={`${item.assetId}-${index}`}
+            type="button"
+            className="project-gallery-item"
+            onClick={() => setOpen(index)}
+            aria-label={`${t(bi("Enlarge image", "تكبير الصورة"))}: ${altFor(item, index)}`}
+          >
+            <img src={mediaUrl(item.assetId)} alt={altFor(item, index)} loading="lazy" />
+          </button>
+        ))}
+      </div>
+      {current && open !== null && (
+        <div className="gallery-lightbox" role="dialog" aria-modal="true" aria-label={altFor(current, open)} onClick={() => setOpen(null)}>
+          <button type="button" className="gallery-lightbox-close" aria-label={t(bi("Close", "إغلاق"))} onClick={() => setOpen(null)}>
+            <X size={22} />
+          </button>
+          {images.length > 1 && (
+            <>
+              <button type="button" className="gallery-lightbox-nav gallery-lightbox-prev" aria-label={t(bi("Previous image", "الصورة السابقة"))} onClick={(e) => { e.stopPropagation(); setOpen((open - 1 + images.length) % images.length); }}>
+                <ArrowRight size={22} className="rotate-180" />
+              </button>
+              <button type="button" className="gallery-lightbox-nav gallery-lightbox-next" aria-label={t(bi("Next image", "الصورة التالية"))} onClick={(e) => { e.stopPropagation(); setOpen((open + 1) % images.length); }}>
+                <ArrowRight size={22} />
+              </button>
+            </>
+          )}
+          <figure onClick={(e) => e.stopPropagation()}>
+            <img src={mediaUrl(current.assetId)} alt={altFor(current, open)} />
+            <figcaption>{altFor(current, open)} · {open + 1} / {images.length}</figcaption>
+          </figure>
+        </div>
+      )}
+    </section>
+  );
+}
+
 export function ProjectDetail({ project }: { project: Project }) {
   const { t } = useLanguage();
   const { categories, projects } = useContent();
@@ -224,6 +287,7 @@ export function ProjectDetail({ project }: { project: Project }) {
               )}
             </section>
           ))}
+          <ProjectGallery project={project} />
           {project.doc && (
             <section className="documentation-panel">
               <h2>{t(bi("Original Project Documentation", "توثيق المشروع الأصلي"))}</h2>

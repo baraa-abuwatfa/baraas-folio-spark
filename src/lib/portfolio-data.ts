@@ -12,6 +12,7 @@ export interface Identity {
 export interface Project {
   assetId?:string;
   alt?:Bilingual;
+  gallery?: { assetId: string; alt?: Bilingual }[];
   github?:string;
   demo?:string;
   id: string;
