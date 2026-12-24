@@ -27,18 +27,36 @@ export function PortfolioLayout({ children }: { children: ReactNode }) {
   const location = useLocation();
   useEffect(() => {
     setMenu(false);
+    const reveal = (el: Element) => el.classList.add("is-visible");
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+            reveal(entry.target);
             observer.unobserve(entry.target);
           }
         }),
-      { threshold: 0.08 },
+      { threshold: 0, rootMargin: "0px 0px 12% 0px" },
     );
-    document.querySelectorAll(".scroll-reveal").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const watch = () =>
+      document
+        .querySelectorAll(".scroll-reveal:not(.is-visible)")
+        .forEach((el) => observer.observe(el));
+    watch();
+    // Sections often render after async content loads, long after this
+    // effect first ran; keep watching for late arrivals so nothing
+    // stays invisible waiting for an observer that never saw it.
+    const mutations = new MutationObserver(watch);
+    mutations.observe(document.body, { childList: true, subtree: true });
+    // Safety net: never leave a section hidden for more than a moment.
+    const fallback = window.setTimeout(() => {
+      document.querySelectorAll(".scroll-reveal").forEach(reveal);
+    }, 2500);
+    return () => {
+      observer.disconnect();
+      mutations.disconnect();
+      window.clearTimeout(fallback);
+    };
   }, [location.pathname]);
   return (
     <>
